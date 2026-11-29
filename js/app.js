@@ -11,6 +11,7 @@ let activeTool = 'dropper';
 let examUnknownDrugId = null;
 
 document.addEventListener('DOMContentLoaded', () => {
+    labelFilters();
     renderExperimentsGrid();
     tutorialManager = new TutorialManager();
     setupKeyboardShortcuts();
@@ -55,6 +56,36 @@ function setFilter(filter) {
     filterExperiments();
 }
 
+/* Label each filter with how many experiments it holds, counted from the data
+   rather than typed into the markup — the numbers used to go stale every time
+   an experiment was added. A category with nothing in it is hidden. */
+function labelFilters() {
+    if (typeof EXPERIMENTS_DATA === 'undefined') return;
+    document.querySelectorAll('.filter-tag').forEach(btn => {
+        const f = btn.dataset.filter;
+        const n = f === 'all'
+            ? EXPERIMENTS_DATA.length
+            : EXPERIMENTS_DATA.filter(e => e.category === f).length;
+        const base = btn.textContent.replace(/\s*\(\d+\)\s*$/, '').trim();
+        btn.textContent = n ? `${base} (${n})` : base;
+        btn.style.display = n ? '' : 'none';
+    });
+    // Any experiment whose category matches no button would be unreachable.
+    const known = Array.from(document.querySelectorAll('.filter-tag'))
+        .map(b => b.dataset.filter).filter(f => f !== 'all');
+    const orphans = EXPERIMENTS_DATA.filter(e => known.indexOf(e.category) < 0);
+    if (orphans.length) {
+        console.warn('PharmVR: experiments with no matching filter —',
+            orphans.map(e => `#${e.num} (${e.category})`).join(', '));
+    }
+}
+
+function clearFilters() {
+    const box = document.getElementById('exp-search');
+    if (box) box.value = '';
+    setFilter('all');
+}
+
 function filterExperiments() {
     const query = (document.getElementById('exp-search')?.value || '').toLowerCase().trim();
     renderExperimentsGrid(query);
@@ -75,8 +106,21 @@ function renderExperimentsGrid(searchQuery = '') {
         return matchesCat && matchesSearch;
     });
 
+    const countEl = document.getElementById('exp-count');
+    if (countEl) {
+        countEl.textContent = filtered.length === EXPERIMENTS_DATA.length
+            ? `Showing all ${filtered.length} experiments`
+            : `Showing ${filtered.length} of ${EXPERIMENTS_DATA.length} experiments`;
+    }
+
     if (filtered.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding: 40px; color: var(--text-secondary);">No experiments match "${searchQuery}".</div>`;
+        grid.innerHTML = `<div class="exp-empty">
+                <div class="exp-empty-icon">🔍</div>
+                <p>${searchQuery
+                    ? `Nothing matches <b>"${searchQuery}"</b>.`
+                    : 'No experiments in this category.'}</p>
+                <button class="lab2-btn" onclick="clearFilters()">Show all experiments</button>
+            </div>`;
         return;
     }
 

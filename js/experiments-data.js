@@ -229,7 +229,7 @@ const EXPERIMENTS_DATA = [
     {
         num: 38, title: "pA\u2082 of Prazosin (Schild Plot)",
         desc: "Noradrenaline curves on rat anococcygeus with four prazosin concentrations. Schild regression recovers pA\u2082 \u2248 8.8.",
-        category: "isolated", animal: "Rat tissue", engine: "Organ Bath",
+        category: "tissue", animal: "Rat tissue", engine: "Organ Bath",
         concept: "Competitive \u03b1\u2081 antagonism", status: "live"
     },
     {
@@ -247,25 +247,25 @@ const EXPERIMENTS_DATA = [
     {
         num: 41, title: "Micronucleus & Chromosomal Aberration Test",
         desc: "Score 2000 PCEs for micronuclei with the PCE/NCE ratio. Clastogens and aneugens give different micronuclei.",
-        category: "special", animal: "In silico / smear", engine: "Software Tool",
+        category: "insilico", animal: "In silico / smear", engine: "Software Tool",
         concept: "Genotoxicity screening", status: "live"
     },
     {
         num: 42, title: "Prediction of Teratogenicity",
         desc: "Structural alerts, placental transfer and gestational timing combine into a risk. Day 17\u201356 is the danger window.",
-        category: "special", animal: "In silico", engine: "Software Tool",
+        category: "insilico", animal: "In silico", engine: "Software Tool",
         concept: "Dose, stage and species dependence", status: "live"
     },
     {
         num: 43, title: "ADME & Toxicity Prediction",
         desc: "Lipinski and Veber rules, GI absorption, BBB entry, CYP liability and hERG risk across four compounds.",
-        category: "special", animal: "In silico", engine: "Software Tool",
+        category: "insilico", animal: "In silico", engine: "Software Tool",
         concept: "Druglikeness & safety flags", status: "live"
     },
     {
         num: 44, title: "Network Pharmacology",
         desc: "Intersect predicted drug targets with disease genes, build the interaction network and rank hubs by degree.",
-        category: "special", animal: "In silico", engine: "Software Tool",
+        category: "insilico", animal: "In silico", engine: "Software Tool",
         concept: "Multi-target disease modules", status: "live"
     }
 

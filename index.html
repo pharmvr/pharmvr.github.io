@@ -169,25 +169,28 @@
 
         <!-- Experiments Directory -->
         <section id="experiments" class="experiments-section">
-            <h2 class="section-title">31 Experiments Directory</h2>
+            <h2 class="section-title">44 Experiments Directory</h2>
             <p class="section-desc">Mapped to the PCI Syllabus 2026 pharmacology practicals</p>
             
             <!-- Filters -->
             <div class="filter-bar">
                 <div class="search-box">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                    <input type="text" id="exp-search" placeholder="Search experiments..." oninput="filterExperiments()">
+                    <input type="text" id="exp-search" placeholder="Search by name, animal, concept or number…" oninput="filterExperiments()">
                 </div>
                 <div class="filter-tags">
-                    <button class="filter-tag active" data-filter="all" onclick="setFilter('all')">All (31)</button>
-                    <button class="filter-tag" data-filter="cns" onclick="setFilter('cns')">CNS & Behaviour</button>
-                    <button class="filter-tag" data-filter="ocular" onclick="setFilter('ocular')">Ocular</button>
+                    <button class="filter-tag active" data-filter="all" onclick="setFilter('all')">All</button>
+                    <button class="filter-tag" data-filter="cns" onclick="setFilter('cns')">CNS &amp; Behaviour</button>
                     <button class="filter-tag" data-filter="tissue" onclick="setFilter('tissue')">Isolated Tissue</button>
-                    <button class="filter-tag" data-filter="bioassay" onclick="setFilter('bioassay')">Bioassay & DRC</button>
+                    <button class="filter-tag" data-filter="bioassay" onclick="setFilter('bioassay')">Bioassay &amp; DRC</button>
                     <button class="filter-tag" data-filter="cardio" onclick="setFilter('cardio')">Cardiovascular</button>
+                    <button class="filter-tag" data-filter="ocular" onclick="setFilter('ocular')">Ocular</button>
+                    <button class="filter-tag" data-filter="insilico" onclick="setFilter('insilico')">In silico</button>
                     <button class="filter-tag" data-filter="special" onclick="setFilter('special')">Special</button>
                 </div>
             </div>
+
+            <div id="exp-count" class="exp-count">Showing all 44 experiments</div>
 
             <!-- Experiment Cards Grid -->
             <div id="exp-grid" class="exp-grid">
@@ -544,7 +547,7 @@
     </div>
 
     <!-- ============================================ -->
-    <!-- UNIVERSAL LAB PAGE (Exps 1-7, 9-31)          -->
+    <!-- UNIVERSAL LAB PAGE (Exps 1-7, 9-44)          -->
     <!-- ============================================ -->
     <div id="universal-lab-page" class="page">
         <div class="lab-topbar">
