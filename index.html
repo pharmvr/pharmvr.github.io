@@ -53,6 +53,7 @@
     <link rel="stylesheet" href="css/tutorial.css">
     <link rel="stylesheet" href="css/lab2.css">
     <link rel="stylesheet" href="css/brand.css">
+    <link rel="stylesheet" href="css/protect.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -262,6 +263,17 @@
         <footer class="footer">
             <img class="footer-logo" src="assets/pharmvr-logo.png" alt="PharmVR" draggable="false">
             <p>The interactive pharmacology laboratory — free for students and educators everywhere.</p>
+
+            <div class="footer-stats">
+                <div class="footer-stat is-loading">
+                    <b id="stat-views" data-shown="0">—</b>
+                    <span>Page views</span>
+                </div>
+                <div class="footer-stat is-loading">
+                    <b id="stat-learners" data-shown="0">—</b>
+                    <span>People learned</span>
+                </div>
+            </div>
             <p style="margin-top:10px">
                 Created by <a href="https://www.linkedin.com/in/karthik-thiyagarajan/" target="_blank" rel="noopener">Dr. Karthik Thiyagarajan, Pharm.D</a>
                 · <a href="https://www.linkedin.com/in/karthik-thiyagarajan/" target="_blank" rel="noopener">LinkedIn</a>
@@ -273,7 +285,8 @@
                 property of the author and are protected by copyright. Free to <strong>use</strong> for personal study
                 and classroom teaching. This is <strong>not</strong> open-source software: copying, redistributing,
                 modifying, reverse-engineering or hosting this work elsewhere, in whole or in part, is not permitted
-                without written permission.
+                without written permission.<br>
+                <a class="dmca-badge" href="dmca.html">© DMCA Protected — Copyright &amp; takedown policy</a>
             </div>
         </footer>
     </div>
@@ -602,6 +615,7 @@
 
     <!-- Scripts -->
     <script src="js/protect.js"></script>
+    <script src="js/stats.js"></script>
     <script src="js/svg-assets.js"></script>
     <script src="js/drag-game.js"></script>
     <script src="js/pharmacology.js"></script>
