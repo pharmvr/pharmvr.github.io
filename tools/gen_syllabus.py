@@ -4,15 +4,15 @@ import html, io
 # status: ("done", "Exp 13, 14") | ("partial", "...") | ("build", "") | ("content", "") | ("lab", "")
 COURSES = [
  ("General Pharmacology (Practical)", "Semester III · minimum 12 experiments", [
-  (1,"To describe the contributions of renowned pharmacologists and their discoveries based on pharmacological experiments (any 5 Nobel Laureates whose research contributed to the development of Pharmacology).","content",""),
-  (2,"To study various laboratory safety precautions, hazards, personal hygiene, and commonly used tools, devices and instruments in experimental pharmacology.","content",""),
-  (3,"To study common experimental animals including transgenic animals, and their applications in pharmacological experiments in the current drug discovery paradigm.","content",""),
-  (4,"To study the concept of the 6 Rs along with the maintenance and experimentation on laboratory animals as per CCSEA guidelines.","content",""),
-  (5,"To demonstrate collection/isolation of DNA and RNA using computer simulations and audiovisual aids.","content",""),
-  (6,"To study important anaesthetics and euthanasia procedures for experimental animals.","content",""),
-  (7,"To demonstrate different routes of drug administration using computer simulation, and the significance of each route along with the maximum administrable dose.","content",""),
-  (8,"To study preparation of different types of physiological salt solutions (PSS) and cell culture media, and the role of each ingredient used in PSS preparation.","content",""),
-  (9,"To study the instrumentation used for isolated tissue experiments (student's organ bath assembly) and recent developments in recording responses of isolated tissues.","content",""),
+  (1,"To describe the contributions of renowned pharmacologists and their discoveries based on pharmacological experiments (any 5 Nobel Laureates whose research contributed to the development of Pharmacology).","done","M1"),
+  (2,"To study various laboratory safety precautions, hazards, personal hygiene, and commonly used tools, devices and instruments in experimental pharmacology.","done","M2"),
+  (3,"To study common experimental animals including transgenic animals, and their applications in pharmacological experiments in the current drug discovery paradigm.","done","M3"),
+  (4,"To study the concept of the 6 Rs along with the maintenance and experimentation on laboratory animals as per CCSEA guidelines.","done","M4"),
+  (5,"To demonstrate collection/isolation of DNA and RNA using computer simulations and audiovisual aids.","done","M5"),
+  (6,"To study important anaesthetics and euthanasia procedures for experimental animals.","done","M6"),
+  (7,"To demonstrate different routes of drug administration using computer simulation, and the significance of each route along with the maximum administrable dose.","done","M7"),
+  (8,"To study preparation of different types of physiological salt solutions (PSS) and cell culture media, and the role of each ingredient used in PSS preparation.","done","M8"),
+  (9,"To study the instrumentation used for isolated tissue experiments (student's organ bath assembly) and recent developments in recording responses of isolated tissues.","done","M9"),
   (10,"To record the dose response curve of any two agonists on a suitable isolated tissue preparation using computer simulation experiment.","done","Exp 13, 14"),
   (11,"To study the potentiating effect of physostigmine on the DRC of acetylcholine through interactive computer simulation.","done","Exp 11, 13"),
   (12,"To study the antagonizing effect of d-tubocurarine on the DRCs of acetylcholine through interactive computer simulation.","done","Exp 11, 13"),
@@ -24,7 +24,7 @@ COURSES = [
   (18,"Use of UV-Spectrophotometer for studying drug-protein interactions.","lab",""),
  ]),
  ("Systemic Pharmacology I (Practical)", "BP410P · Semester IV · minimum 12 experiments", [
-  (1,"Introductory demonstration (video demonstration, charts and illustrations).","content",""),
+  (1,"Introductory demonstration (video demonstration, charts and illustrations).","done","M10"),
   (2,"Recording of the effects of different electrolytes, agonists and antagonists on the isolated and perfused frog heart preparation using interactive computer simulation experiment.","done","Exp 12, 20"),
   (3,"To study the effect of various drugs on blood pressure and heart rate of anaesthetized dog using interactive computer simulation experiment.","done","Exp 18, 19"),
   (4,"Demonstration of the estimation of intraocular pressure on rabbit eye and human eye using conventional Schiotz tonometer and non-contact tonometer.","build",""),
@@ -35,10 +35,10 @@ COURSES = [
   (9,"To study the antiallergic effects of drugs using mast cell degranulation assay using interactive computer simulated experiment.","build",""),
   (10,"Evaluation of diuretic activity of drugs in rats using metabolic cages (simulation) and estimation of electrolytes in urine/serum samples.","done","Exp 26"),
   (11,"Evaluation of effects of antihistaminic drugs on histamine-induced bronchospasm in guinea pigs using interactive simulated experiment.","done","Exp 4"),
-  (12,"To study and analyse drug-drug interaction / rational drug management of asthma with the help of case study, hypothetical data or clinical report.","content",""),
-  (13,"To study clinical pharmacology of plasma volume expanders and their importance (using charts/open source videos).","content",""),
+  (12,"To study and analyse drug-drug interaction / rational drug management of asthma with the help of case study, hypothetical data or clinical report.","done","M11"),
+  (13,"To study clinical pharmacology of plasma volume expanders and their importance (using charts/open source videos).","done","M12"),
   (14,"Demonstration of evaluation of anti-inflammatory activity in paw oedema model using plethysmometer using simulations.","done","Exp 24"),
-  (15,"Concept of biobanking and its significance in drug screening.","content",""),
+  (15,"Concept of biobanking and its significance in drug screening.","done","M13"),
   (16,"Isolation of polymorphonuclear cells from blood and evaluation of endotoxin-induced oxidative stress using the nitroblue tetrazolium dye method by colourimetry.","lab",""),
   (17,"Determination of viability of cells (isolated polymorphonuclear cells) by trypan blue dye exclusion assay using microscopy.","lab",""),
   (18,"Determination of anti-inflammatory activity of drugs in vitro using RBC membrane stabilization assay.","lab",""),
@@ -60,7 +60,7 @@ COURSES = [
   (11,"Estimation of drug concentration by 3-point or 4-point bioassay through interactive computer simulation.","done","Exp 17"),
   (12,"Bioassay of histamine using matching, bracketing or interpolation methods on suitable isolated tissue preparation with the help of interactive computer simulation.","done","Exp 16"),
   (13,"Study of cell culture techniques, including types of cell culture, laboratory instruments, culture media and growth of cell cultures.","lab",""),
-  (14,"Study of antibacterial sensitivity testing of urine culture using techniques such as the disc diffusion method (theoretical details/case studies).","content",""),
+  (14,"Study of antibacterial sensitivity testing of urine culture using techniques such as the disc diffusion method (theoretical details/case studies).","done","M14"),
   (15,"Demonstration using databases and software packages for predicting drug activity, ADME properties and toxicity.","build",""),
   (16,"Study of electrophoresis of protein and DNA samples and gel visualization techniques.","lab",""),
   (17,"Construction of pharmacological networks using predicted drug targets and disease genes with activity prediction databases, disease gene databases and suitable software.","build",""),
@@ -71,7 +71,7 @@ LABEL = {
  "done":    ("Available now", "ok"),
  "partial": ("Partly available", "part"),
  "build":   ("On the build list", "todo"),
- "content": ("Reference module planned", "mod"),
+ "content": ("Reference module", "mod"),
  "lab":     ("Bench-only — not simulated", "wet"),
 }
 
@@ -170,7 +170,7 @@ w('''    <div class="syl-key">
         <i><span class="dotk" style="background:#10b981"></span> Simulated in PharmVR today</i>
         <i><span class="dotk" style="background:#f59e0b"></span> Partly simulated</i>
         <i><span class="dotk" style="background:#3b82f6"></span> Planned simulation</i>
-        <i><span class="dotk" style="background:#8b5cf6"></span> Planned reference module</i>
+        <i><span class="dotk" style="background:#8b5cf6"></span> Reference module</i>
         <i><span class="dotk" style="background:#94a3b8"></span> Wet-bench work, not simulated</i>
     </div>
 ''')

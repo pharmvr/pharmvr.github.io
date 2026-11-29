@@ -24,7 +24,13 @@ Existing experiments keep 1–31. New ones continue from 32.
 
 ---
 
-## Batch A — reference modules (14 items, one session)
+## Batch A — reference modules ✅ DONE
+
+Shipped as `modules.html` + `tools/gen_modules.py` (14 modules, each with viva
+questions). Coverage went 21 → 35 of 56. Edit content in the generator and rerun.
+
+<details><summary>Original brief</summary>
+
 
 These are the 14 syllabus items that are *content*, not simulation. Do **not**
 build 14 separate experiments. Build **one** `modules.html` page plus one
@@ -48,9 +54,7 @@ canvas diagram, and 3–4 viva questions. That is the whole batch.
 | M13 | Biobanking in drug screening | Sys I 15 |
 | M14 | Antibacterial sensitivity, disc diffusion (case studies) | Sys II 14 |
 
-**Why first:** takes General Pharmacology from 6 covered to 15, clearing its
-minimum of 12 outright, and costs roughly one experiment's worth of effort for
-fourteen syllabus items.
+</details>
 
 ---
 
@@ -133,13 +137,13 @@ electrophoresis (Sys II 16).
 | | Now | After |
 |---|---|---|
 | Experiments | 31 | **44** |
-| Reference modules | 0 | **14** |
-| PCI 2026 practicals covered | 21 of 56 | **47 of 56** |
-| General Pharmacology | 6 of 18 | 17 of 18 |
-| Systemic Pharmacology I | 8 of 21 | 15 of 21 |
-| Systemic Pharmacology II | 7 of 17 | 15 of 17 |
+| Reference modules | 14 ✅ | **14** |
+| PCI 2026 practicals covered | 35 of 56 (was 21) | **47 of 56** |
+| General Pharmacology | 15 of 18 | 17 of 18 |
+| Systemic Pharmacology I | 12 of 21 | 15 of 21 |
+| Systemic Pharmacology II | 8 of 17 | 15 of 17 |
 
 Every course clears its minimum of 12 with room to spare. The 9 uncovered items
 are the bench-only list above.
 
-Five sessions: A, B, C, D, E.
+Remaining sessions: B, C, D, E.
