@@ -112,3 +112,53 @@ font-size='10' font-weight='600' fill='rgba(255,255,255,0.065)' letter-spacing='
     .footer-stat { min-width: 120px; padding: 8px 14px; }
     .lab2-stage::before, .game-stage-wrap::before { font-size: 0.5rem; }
 }
+
+/* --- Footer share row ---------------------------------------------------- */
+.footer-share {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin: 20px auto 4px;
+}
+.footer-share-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-right: 2px;
+}
+.share-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(21, 48, 107, 0.14);
+    background: #fff;
+    color: #15306B;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 2px 8px -3px rgba(12, 33, 73, 0.25);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+.share-btn svg { width: 17px; height: 17px; fill: currentColor; display: block; }
+.share-btn:hover {
+    transform: translateY(-2px);
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 8px 18px -6px rgba(12, 33, 73, 0.45);
+}
+.share-btn.linkedin:hover { background: #0A66C2; border-color: #0A66C2; }
+.share-btn.whatsapp:hover { background: #25D366; border-color: #25D366; }
+.share-btn.telegram:hover { background: #229ED9; border-color: #229ED9; }
+.share-btn.x:hover        { background: #0f1419; border-color: #0f1419; }
+.share-btn.facebook:hover { background: #1877F2; border-color: #1877F2; }
+.share-btn.email:hover    { background: #0d9488; border-color: #0d9488; }
+.share-btn.copy:hover     { background: #15306B; border-color: #15306B; }
+.share-btn.copied {
+    background: #0d9488; border-color: #0d9488; color: #fff;
+}

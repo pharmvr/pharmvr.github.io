@@ -111,10 +111,21 @@ img, canvas, svg, video {
 .hero-content { position: relative; z-index: 2; }
 
 .hero-logo {
-    height: clamp(62px, 9vw, 104px); width: auto;
+    height: clamp(68px, 10vw, 118px); width: auto;
     margin: 0 auto 18px; display: block;
-    filter: drop-shadow(0 12px 26px rgba(12, 33, 73, 0.18));
+    /* The mark sits on the page rather than in a box: a soft halo bleeds it
+       into the hero gradient, and the shadow gives it a little lift. */
+    filter:
+        drop-shadow(0 0 34px rgba(255, 255, 255, 0.95))
+        drop-shadow(0 0 70px rgba(27, 143, 239, 0.18))
+        drop-shadow(0 14px 28px rgba(12, 33, 73, 0.16));
+    animation: heroLogoIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+@keyframes heroLogoIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.97); }
+    to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-logo { animation: none; } }
 
 .hero-badge {
     display: inline-flex; align-items: center; gap: 8px;
@@ -296,7 +307,10 @@ img, canvas, svg, video {
 .footer > * { position: relative; z-index: 1; }
 .footer a { color: #9FD0FF; text-decoration: none; }
 .footer a:hover { color: #fff; text-decoration: underline; }
-.footer-logo { height: 42px; width: auto; margin-bottom: 14px; filter: brightness(0) invert(1); opacity: 0.95; }
+.footer-logo {
+    height: 46px; width: auto; margin: 0 auto 14px; display: block;
+    filter: drop-shadow(0 6px 14px rgba(12, 33, 73, 0.14));
+}
 .footer-legal {
     margin-top: 22px; padding-top: 18px;
     border-top: 1px solid rgba(255, 255, 255, 0.14);
