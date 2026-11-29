@@ -1,60 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-
-  <!--
-    PharmVR — the interactive pharmacology laboratory
-    © 2026 Dr. Karthik Thiyagarajan. All rights reserved.
-
-    Only self-canonical URLs are listed. The 44 experiments are launched from
-    the single-page app as index.html?exp=N, and every one of those serves the
-    same HTML with its canonical pointing at the root — so listing them would
-    submit 44 duplicates of this page. Google reports those as "Alternate page
-    with proper canonical tag" and excludes them, which makes a sitemap look
-    unindexed. The experiment titles and descriptions are crawlable in the
-    directory on the root page itself.
-  -->
-
-  <!-- Main application: 44 pharmacology experiments -->
+<!--
+  PharmVR — © 2026 Dr. Karthik Thiyagarajan.
+  Only self-canonical URLs are listed. The 44 experiments open from the
+  single-page app as index.html?exp=N, which all serve this same page with its
+  canonical set to the root, so listing them would submit 44 duplicates.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://pharmvr.github.io/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-
-  <!-- PCI Syllabus 2026 coverage map -->
   <url>
     <loc>https://pharmvr.github.io/syllabus.html</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
-
-  <!-- 14 reference modules -->
   <url>
     <loc>https://pharmvr.github.io/modules.html</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- Standalone rabbit eye experiment -->
   <url>
     <loc>https://pharmvr.github.io/experiment-8-rabbit-eye.html</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-
-  <!-- Copyright and DMCA policy -->
   <url>
     <loc>https://pharmvr.github.io/dmca.html</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
-
 </urlset>
