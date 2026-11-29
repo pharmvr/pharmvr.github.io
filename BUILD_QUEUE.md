@@ -80,7 +80,13 @@ scoring, same chart shape.
 
 ---
 
-## Batch C — arena behaviour (3 builds)
+## Batch C — arena behaviour ✅ DONE
+
+Shipped as Exp 35 (Morris water maze), Exp 36 (Cook's pole climbing) and
+Exp 37 (antiulcer, pylorus ligation + indomethacin). Coverage 37 → 40 of 56;
+Systemic Pharmacology II 11 → 14, now past its minimum of 12.
+
+<details><summary>Original brief</summary>
 
 All three use `LAB.RodentTop` with `goTo(x, y, speed)` and `atTarget`.
 Template: `js/lab/exp/exp06-epm.js` — it already does arena layout, zone timing,
@@ -93,6 +99,8 @@ drug profiles and `drawBackground(ctx)`.
 | 37 | Antiulcer — pylorus ligation / indomethacin | Sys II 9 | exp24 paw oedema |
 
 ---
+
+</details>
 
 ## Batch D — organ bath and eye (3 builds)
 
@@ -142,14 +150,14 @@ electrophoresis (Sys II 16).
 
 | | Now | After |
 |---|---|---|
-| Experiments | 34 (was 31) | **44** |
+| Experiments | 37 (was 31) | **44** |
 | Reference modules | 14 ✅ | **14** |
-| PCI 2026 practicals covered | 37 of 56 (was 21) | **47 of 56** |
+| PCI 2026 practicals covered | 40 of 56 (was 21) | **47 of 56** |
 | General Pharmacology | 15 of 18 | 17 of 18 |
 | Systemic Pharmacology I | 12 of 21 | 15 of 21 |
-| Systemic Pharmacology II | 11 of 17 | 15 of 17 |
+| Systemic Pharmacology II | 14 of 17 ✅ | 15 of 17 |
 
 Every course clears its minimum of 12 with room to spare. The 9 uncovered items
 are the bench-only list above.
 
-Remaining sessions: C, D, E.
+Remaining sessions: D, E.

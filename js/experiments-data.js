@@ -207,6 +207,25 @@ const EXPERIMENTS_DATA = [
         desc: "Mouse suspended by the tail for 6 min. Antidepressants shorten immobility; sedatives do not.",
         category: "cns", animal: "Mice", engine: "CNS Behavioural",
         concept: "Behavioural despair & monoamine reuptake", status: "live"
+    },
+    {
+        num: 35, title: "Learning & Memory (Morris Water Maze)",
+        desc: "Hidden platform located by distal cues. Scopolamine flattens the learning curve; nootropics steepen it.",
+        category: "cns", animal: "Rats/Mice", engine: "CNS Behavioural",
+        concept: "Hippocampal spatial memory", status: "live"
+    },
+    {
+        num: 36, title: "Antipsychotic Activity (Pole Climbing)",
+        desc: "Conditioned avoidance to a buzzer. Neuroleptics abolish the CAR while the escape response survives.",
+        category: "cns", animal: "Rats", engine: "CNS Behavioural",
+        concept: "Mesolimbic D\u2082 blockade", status: "live"
+    },
+    {
+        num: 37, title: "Antiulcer Activity (Pylorus Ligation)",
+        desc: "Shay rat and indomethacin models. Ulcer index, gastric volume and pH separate antisecretory from cytoprotective drugs.",
+        category: "special", animal: "Rats", engine: "Special Assay",
+        concept: "Acid secretion & mucosal defence", status: "live"
     }
+
 
 ];
