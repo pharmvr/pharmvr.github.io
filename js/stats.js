@@ -2,8 +2,10 @@
  * PharmVR — footer counters (page views + learners)
  * © 2026 Dr. Karthik Thiyagarajan. All rights reserved.
  *
- * Uses counterapi.dev, a free hosted hit counter — no account, no key, no
- * server of our own, which is what GitHub Pages needs. Two counters:
+ * Uses Abacus (abacus.jasoncameron.dev), a free hosted hit counter — no
+ * account, no key, no server of our own, which is what GitHub Pages needs.
+ * It replaced counterapi.dev, whose v1 API returned HTTP 410 (deprecated)
+ * and whose v2 requires a registered workspace and token. Two counters:
  *
  *   views     — bumped on every page load
  *   learners  — bumped once per browser (a localStorage flag marks the visit),
@@ -16,8 +18,8 @@
 (function () {
     'use strict';
 
-    var NS = 'pharmvr';                 // namespace on counterapi.dev
-    var API = 'https://api.counterapi.dev/v1/';
+    var NS = 'pharmvr.github.io';       // namespace on Abacus
+    var API = 'https://abacus.jasoncameron.dev/';
     var SEED_VIEWS = 0;
     var SEED_LEARNERS = 0;
 
@@ -48,12 +50,12 @@
         var cached = Number(recall(cacheKey) || 0);
         if (node && cached) node.textContent = cached.toLocaleString();
 
-        var url = API + NS + '/' + key + (bump ? '/up' : '/');
+        var url = API + (bump ? 'hit/' : 'get/') + NS + '/' + key;
         fetch(url, { cache: 'no-store' })
             .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
             .then(function (d) {
-                var n = Number((d && (d.count !== undefined ? d.count : (d.data && d.data.count))) || 0);
-                if (!n) throw new Error('no count');
+                var n = Number(d && d.value);
+                if (!isFinite(n)) throw new Error('no count');
                 store(cacheKey, n);
                 render(node, n);
             })
