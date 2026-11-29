@@ -149,6 +149,26 @@ Also: `LAB.M` (clamp lerp rand randn gauss approach smooth noise1 mean sem **lin
 - There is no `node` or `jsc` on this machine — JS cannot be syntax-checked locally.
   A syntax error takes down the whole page, so be careful with large new files.
 
+## PCI 2026 alignment
+
+The project is now positioned against the **PCI B.Pharm Syllabus 2026 (NEP 2020)**,
+which prescribes "interactive computer simulation" for most pharmacology practicals.
+Three practical courses, each needing a minimum of 12 experiments performed:
+General Pharmacology, Systemic Pharmacology I (BP410P), Systemic Pharmacology II (BP510P).
+
+- `syllabus.html` — public coverage map of all 56 listed practicals.
+- `BUILD_QUEUE.md` — **read this with CLAUDE.md at the start of a build session.**
+  It names the template file to clone for every remaining build, so you never
+  need to read the framework source. Batches A–E take 31 experiments to 44
+  plus 14 reference modules, covering 47 of 56 practicals.
+
+Nothing in the existing 31 gets deleted or rewritten; all new work is additive
+and reuses the existing rigs.
+
+Note: the 2026 syllabus **dropped** the amphibian nerve–muscle series, pyrogen
+testing and the classic rabbit-eye mydriatic/miotic experiment. Do not spend
+sessions on those for syllabus reasons.
+
 ## Status
 
 All 31 experiments are built. The legacy `js/engines/*.js` dispatch in app.js is
