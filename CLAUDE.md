@@ -156,7 +156,11 @@ Also: `LAB.M` (clamp lerp rand randn gauss approach smooth noise1 mean sem **lin
   leave the lab mount blank. Run it after adding an experiment. It found a real
   one: `OrganBath.resetRig()` assigns `this.level = 1`, so a subclass must never
   define a getter-only `level` — exps 15 and 38 both did, and both threw on
-  construction. A pass means "constructs", not "looks right".
+  construction. `--lifecycle` also runs 12 frames of `update()`/`draw()`.
+  A pass means "constructs and runs", not "looks right".
+- `tools/collision-check.py` scans every experiment for getter-only properties
+  that collide with something the framework assigns to `this`. Run it after
+  adding a `get` to an experiment class.
 
 ## PCI 2026 alignment
 

@@ -47,7 +47,8 @@ win.window = win;
 
 var argv = $.NSProcessInfo.processInfo.arguments.js.slice(4).map(a => a.js);
 var process_stack = argv.indexOf('--stack') >= 0;
-const files = argv.filter(a => a !== '--stack');
+var lifecycle = argv.indexOf('--lifecycle') >= 0;
+const files = argv.filter(a => a.charAt(0) !== '-');
 const sandbox = { LAB: undefined };
 let failed = 0;
 
@@ -68,6 +69,13 @@ if (!LAB || !LAB.registry) { console.log('no LAB.registry produced'); } else {
   nums.forEach(n => {
     try {
       const inst = new LAB.registry[n](n, mk('mount'));
+      if (lifecycle) {
+        const ctx = mk('ctx');
+        for (let i = 0; i < 12; i++) {
+          if (typeof inst.update === 'function') inst.update(1 / 60);
+          if (typeof inst.draw === 'function') inst.draw(ctx);
+        }
+      }
       console.log('OK    exp ' + n);
       if (inst && typeof inst.destroy === 'function') { try { inst.destroy(); } catch(e){} }
     } catch (e) {
