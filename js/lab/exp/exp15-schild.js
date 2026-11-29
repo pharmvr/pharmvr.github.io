@@ -131,15 +131,15 @@
 
         onSelect(tr) { this.drug = tr.id === 'mepyramine' ? MEP : HIST; this._refresh(); }
 
-        get level() { return LEVELS[this.levelIdx]; }
-        get cond() { return this.level === 0 ? 'control' : `Mep ${this.level} ng`; }
+        get bLevel() { return LEVELS[this.levelIdx]; }
+        get cond() { return this.bLevel === 0 ? 'control' : `Mep ${this.bLevel} ng`; }
         get done() { return this.idx >= CUM.length; }
         get allDone() { return this.levelIdx >= LEVELS.length - 1 && this.done; }
 
         /* ---------------- pharmacology ---------------- */
         response(totalUg) {
             let ec50 = EC50_M;
-            if (this.level > 0) ec50 *= (1 + mepM(this.level) / KB_MEP);
+            if (this.bLevel > 0) ec50 *= (1 + mepM(this.bLevel) / KB_MEP);
             const a = histM(totalUg);
             const r = EMAX * Math.pow(a, HILL) / (Math.pow(ec50, HILL) + Math.pow(a, HILL));
             return Math.max(0, r * this.vigour + M.randn() * 0.45);
@@ -151,7 +151,7 @@
                 <div style="font-size:11.5px;font-weight:700;color:#334155;margin-bottom:6px">Curve series</div>
                 <div class="lab2-seg">${LEVELS.map((v, i) => `<button class="${i === this.levelIdx ? 'active' : ''}" disabled>${v === 0 ? 'ctrl' : v}</button>`).join('')}</div>
                 <div style="font-size:10.5px;color:#64748b;margin-top:4px">
-                    ${this.level === 0 ? 'Control curve — no antagonist' : `Mepyramine <b>${this.level} ng</b> = ${mepM(this.level).toExponential(1)} M`}
+                    ${this.bLevel === 0 ? 'Control curve — no antagonist' : `Mepyramine <b>${this.bLevel} ng</b> = ${mepM(this.bLevel).toExponential(1)} M`}
                 </div>
                 <div style="font-size:11.5px;font-weight:700;color:#334155;margin:12px 0 6px">Graph</div>
                 <div class="lab2-seg" id="sc-mode">
@@ -173,8 +173,8 @@
                 this.status('Ileum mounted at <b>37 °C</b>. Equilibrate before the control curve.');
                 this.actions([{ label: '⏩ Equilibrate 30 min', primary: true, onClick: () => this.equilibrate() }]);
             } else if (this.phase === 'needBlocker') {
-                this.status(`Wash complete. Equilibrate <b>mepyramine ${this.level} ng</b> for 10 min, then repeat the curve.`);
-                this.actions([{ label: `💧 Equilibrate Mep ${this.level} ng`, primary: true, onClick: () => this.addBlocker() }]);
+                this.status(`Wash complete. Equilibrate <b>mepyramine ${this.bLevel} ng</b> for 10 min, then repeat the curve.`);
+                this.actions([{ label: `💧 Equilibrate Mep ${this.bLevel} ng`, primary: true, onClick: () => this.addBlocker() }]);
             } else if (this.done) {
                 const last = this.levelIdx >= LEVELS.length - 1;
                 this.status(last
@@ -195,7 +195,7 @@
             this.hud('l', [
                 { k: 'Tissue', v: '#' + this.tissueNo },
                 { k: 'Curve', v: `${this.levelIdx + 1}/${LEVELS.length}` },
-                { k: '[B]', v: this.level === 0 ? 'none' : this.level + ' ng', tone: this.level ? 'warn' : '' }
+                { k: '[B]', v: this.bLevel === 0 ? 'none' : this.bLevel + ' ng', tone: this.bLevel ? 'warn' : '' }
             ]);
         }
 
@@ -229,7 +229,7 @@
             this.timeLapse(0.5, 1.5, {
                 label: 'Plateau',
                 onDone: () => {
-                    this.records.push({ cond: this.cond, level: this.level, molar: histM(total), height: this.amp });
+                    this.records.push({ cond: this.cond, level: this.bLevel, molar: histM(total), height: this.amp });
                     this.idx++;
                     if (this.done) { this._fitCurve(); this.setStep(4); }
                     this._controls();
@@ -261,15 +261,15 @@
 
         addBlocker() {
             if (this.busy) return;
-            this.markAddition(MEP, this.level);
-            this.mod = { drug: MEP, dose: this.level };
+            this.markAddition(MEP, this.bLevel);
+            this.mod = { drug: MEP, dose: this.bLevel };
             this.timeLapse(10, 2.4, {
                 label: 'Mepyramine equilibration',
                 onDone: () => {
                     this.markDone('mepyramine');
                     this.phase = 'ready';
                     this.setStep(3);
-                    this.toast(`Mepyramine ${this.level} ng equilibrated. Repeat the cumulative curve.`, 'info');
+                    this.toast(`Mepyramine ${this.bLevel} ng equilibrated. Repeat the cumulative curve.`, 'info');
                     this._refresh();
                 }
             });
@@ -279,7 +279,7 @@
         _fitCurve() {
             const cond = this.cond;
             const f = LAB.PHARM.hillFit(this.records.filter(r => r.cond === cond).map(r => ({ conc: r.molar, resp: r.height })));
-            if (f) this.fits[cond] = { fit: f, level: this.level };
+            if (f) this.fits[cond] = { fit: f, level: this.bLevel };
             this._renderTable();
             this._analyse();
         }

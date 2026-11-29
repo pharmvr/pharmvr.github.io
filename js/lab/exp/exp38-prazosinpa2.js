@@ -88,13 +88,13 @@
 
         onSelect(tr) { this.drug = tr.id === 'prazosin' ? PRZ : NA; this._refresh(); }
 
-        get level() { return LEVELS[this.levelIdx]; }
-        get cond() { return this.level === 0 ? 'control' : `Prz ${this.level} ng`; }
+        get bLevel() { return LEVELS[this.levelIdx]; }
+        get cond() { return this.bLevel === 0 ? 'control' : `Prz ${this.bLevel} ng`; }
         get done() { return this.idx >= CUM.length; }
 
         response(totalUg) {
             let ec50 = EC50_M;
-            if (this.level > 0) ec50 *= (1 + przM(this.level) / KB_PRZ);
+            if (this.bLevel > 0) ec50 *= (1 + przM(this.bLevel) / KB_PRZ);
             const a = naM(totalUg);
             const r = EMAX * Math.pow(a, HILL) / (Math.pow(ec50, HILL) + Math.pow(a, HILL));
             return Math.max(0, r * this.vigour + M.randn() * 0.4);
@@ -105,7 +105,7 @@
                 <div style="font-size:11.5px;font-weight:700;color:#334155;margin-bottom:6px">Curve series</div>
                 <div class="lab2-seg">${LEVELS.map((v, i) => `<button class="${i === this.levelIdx ? 'active' : ''}" disabled>${v === 0 ? 'ctrl' : v}</button>`).join('')}</div>
                 <div style="font-size:10.5px;color:#64748b;margin-top:4px">
-                    ${this.level === 0 ? 'Control curve — no antagonist' : `Prazosin <b>${this.level} ng</b> = ${przM(this.level).toExponential(1)} M`}
+                    ${this.bLevel === 0 ? 'Control curve — no antagonist' : `Prazosin <b>${this.bLevel} ng</b> = ${przM(this.bLevel).toExponential(1)} M`}
                 </div>
                 <div style="font-size:11.5px;font-weight:700;color:#334155;margin:12px 0 6px">Graph</div>
                 <div class="lab2-seg" id="pz-mode">
@@ -125,8 +125,8 @@
                 this.status('Anococcygeus mounted at <b>37 °C</b> under 0.5 g tension. Equilibrate before the control curve.');
                 this.actions([{ label: '⏩ Equilibrate 60 min', primary: true, onClick: () => this.equilibrate() }]);
             } else if (this.phase === 'needBlocker') {
-                this.status(`Wash complete. Equilibrate <b>prazosin ${this.level} ng</b> for 20 min, then repeat the curve.`);
-                this.actions([{ label: `💧 Equilibrate Prz ${this.level} ng`, primary: true, onClick: () => this.addBlocker() }]);
+                this.status(`Wash complete. Equilibrate <b>prazosin ${this.bLevel} ng</b> for 20 min, then repeat the curve.`);
+                this.actions([{ label: `💧 Equilibrate Prz ${this.bLevel} ng`, primary: true, onClick: () => this.addBlocker() }]);
             } else if (this.done) {
                 const last = this.levelIdx >= LEVELS.length - 1;
                 this.status(last ? 'All four prazosin curves recorded. Read the Schild regression below.'
@@ -144,7 +144,7 @@
             this.hud('l', [
                 { k: 'Tissue', v: '#' + this.tissueNo },
                 { k: 'Curve', v: `${this.levelIdx + 1}/${LEVELS.length}` },
-                { k: '[B]', v: this.level === 0 ? 'none' : this.level + ' ng', tone: this.level ? 'warn' : '' }
+                { k: '[B]', v: this.bLevel === 0 ? 'none' : this.bLevel + ' ng', tone: this.bLevel ? 'warn' : '' }
             ]);
         }
 
@@ -172,7 +172,7 @@
             this.timeLapse(0.5, 1.5, {
                 label: 'Plateau',
                 onDone: () => {
-                    this.records.push({ cond: this.cond, level: this.level, molar: naM(total), height: this.amp });
+                    this.records.push({ cond: this.cond, level: this.bLevel, molar: naM(total), height: this.amp });
                     this.idx++;
                     if (this.done) { this._fitCurve(); this.setStep(4); }
                     this._controls(); this._refresh(); this._chart();
@@ -197,8 +197,8 @@
 
         addBlocker() {
             if (this.busy) return;
-            this.markAddition(PRZ, this.level);
-            this.mod = { drug: PRZ, dose: this.level };
+            this.markAddition(PRZ, this.bLevel);
+            this.mod = { drug: PRZ, dose: this.bLevel };
             this.timeLapse(20, 2.6, {
                 label: 'Prazosin equilibration',
                 onDone: () => { this.markDone('prazosin'); this.phase = 'ready'; this.setStep(3); this._refresh(); }
@@ -208,7 +208,7 @@
         _fitCurve() {
             const cond = this.cond;
             const f = LAB.PHARM.hillFit(this.records.filter(r => r.cond === cond).map(r => ({ conc: r.molar, resp: r.height })));
-            if (f) this.fits[cond] = { fit: f, level: this.level };
+            if (f) this.fits[cond] = { fit: f, level: this.bLevel };
             this._renderTable();
             this._analyse();
         }

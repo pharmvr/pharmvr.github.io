@@ -151,6 +151,12 @@ Also: `LAB.M` (clamp lerp rand randn gauss approach smooth noise1 mean sem **lin
   the JavaScriptCore engine that macOS exposes via `osascript -l JavaScript`.
   Run it on every new or edited `.js` file before committing — a syntax error takes
   down the whole page.
+- `tools/runtime-check.sh` goes further: it loads the framework against a stubbed
+  DOM and **constructs every registered experiment**, catching runtime errors that
+  leave the lab mount blank. Run it after adding an experiment. It found a real
+  one: `OrganBath.resetRig()` assigns `this.level = 1`, so a subclass must never
+  define a getter-only `level` — exps 15 and 38 both did, and both threw on
+  construction. A pass means "constructs", not "looks right".
 
 ## PCI 2026 alignment
 

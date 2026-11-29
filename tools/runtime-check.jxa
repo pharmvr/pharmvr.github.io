@@ -1,0 +1,80 @@
+ObjC.import('Foundation');
+function read(p){ return $.NSString.stringWithContentsOfFileEncodingError(p,$.NSUTF8StringEncoding,null).js; }
+
+function stub(name){
+  const f = function(){ return mk(name+'()'); };
+  return f;
+}
+function mk(tag){
+  const target = function(){ return mk(tag+'()'); };
+  target.tagName = 'DIV'; target.nodeType = 1;
+  return new Proxy(target, {
+    get(t, k){
+      if (k === Symbol.toPrimitive) return () => 0;
+      if (k === Symbol.iterator) return function*(){};
+      if (k === 'length') return 0;
+      if (k === 'style' || k === 'dataset' || k === 'classList') return mk(tag+'.'+String(k));
+      if (k === 'children' || k === 'childNodes') return [];
+      if (k === 'textContent' || k === 'innerHTML' || k === 'value') return '';
+      if (k === 'then') return undefined;
+      if (k in t) return t[k];
+      return mk(tag+'.'+String(k));
+    },
+    set(){ return true; },
+    apply(){ return mk(tag+'()'); }
+  });
+}
+const doc = {
+  createElement: () => mk('el'),
+  createElementNS: () => mk('el'),
+  getElementById: () => mk('el'),
+  querySelector: () => mk('el'),
+  querySelectorAll: () => [],
+  addEventListener: () => {},
+  body: mk('body'), head: mk('head'), documentElement: mk('html'),
+  readyState: 'complete'
+};
+const win = {
+  document: doc, addEventListener(){}, removeEventListener(){},
+  requestAnimationFrame: () => 0, cancelAnimationFrame(){},
+  setTimeout: () => 0, clearTimeout(){}, setInterval: () => 0, clearInterval(){},
+  devicePixelRatio: 1, innerWidth: 1280, innerHeight: 800,
+  performance: { now: () => 0 }, location: { search: '' }, navigator: { userAgent: 'jxa' },
+  getComputedStyle: () => mk('cs'), localStorage: { getItem: () => null, setItem(){} },
+  ResizeObserver: function(){ this.observe = function(){}; this.disconnect = function(){}; }
+};
+win.window = win;
+
+var argv = $.NSProcessInfo.processInfo.arguments.js.slice(4).map(a => a.js);
+var process_stack = argv.indexOf('--stack') >= 0;
+const files = argv.filter(a => a !== '--stack');
+const sandbox = { LAB: undefined };
+let failed = 0;
+
+// Load each file with `with(window)` so bare globals (LAB, document, …)
+// resolve dynamically against the stub, exactly as they do in a browser.
+files.forEach(f => {
+  try {
+    new Function('__w','__s', 'with(__w){\n' + read(f) + '\n}\n__s.LAB = __w.LAB;')(win, sandbox);
+  } catch (e) {
+    failed++; console.log('LOAD FAIL ' + f + ' -> ' + e.message);
+  }
+});
+
+const LAB = sandbox.LAB;
+if (!LAB || !LAB.registry) { console.log('no LAB.registry produced'); } else {
+  const nums = Object.keys(LAB.registry).map(Number).sort((a,b)=>a-b);
+  console.log('registered: ' + nums.join(' '));
+  nums.forEach(n => {
+    try {
+      const inst = new LAB.registry[n](n, mk('mount'));
+      console.log('OK    exp ' + n);
+      if (inst && typeof inst.destroy === 'function') { try { inst.destroy(); } catch(e){} }
+    } catch (e) {
+      failed++;
+      console.log('THROW exp ' + n + ' -> ' + e.message + (e.line ? ' (line ' + e.line + ')' : ''));
+      if (process_stack) console.log('   stack: ' + String(e.stack || '').split('\n').slice(0,6).join(' | '));
+    }
+  });
+}
+console.log(failed ? failed + ' failure(s)' : 'no runtime failures');
