@@ -1,5 +1,5 @@
 /**
- * PharmVR 2D — 31 Experiments Master Data
+ * PharmVR 2D — 44 Experiments Master Data
  * Complete directory for the landing page grid
  */
 
@@ -225,7 +225,51 @@ const EXPERIMENTS_DATA = [
         desc: "Shay rat and indomethacin models. Ulcer index, gastric volume and pH separate antisecretory from cytoprotective drugs.",
         category: "special", animal: "Rats", engine: "Special Assay",
         concept: "Acid secretion & mucosal defence", status: "live"
+    },
+    {
+        num: 38, title: "pA\u2082 of Prazosin (Schild Plot)",
+        desc: "Noradrenaline curves on rat anococcygeus with four prazosin concentrations. Schild regression recovers pA\u2082 \u2248 8.8.",
+        category: "isolated", animal: "Rat tissue", engine: "Organ Bath",
+        concept: "Competitive \u03b1\u2081 antagonism", status: "live"
+    },
+    {
+        num: 39, title: "Antiallergic Activity (Mast Cell Degranulation)",
+        desc: "Peritoneal mast cells challenged with compound 48/80, stained with toluidine blue and scored under the microscope.",
+        category: "special", animal: "Rats", engine: "Special Assay",
+        concept: "Mast cell stabilisation vs H\u2081 blockade", status: "live"
+    },
+    {
+        num: 40, title: "Intraocular Pressure (Schiotz & NCT)",
+        desc: "Schiotz indentation and air-puff tonometry on the rabbit eye. Pilocarpine and timolol lower IOP; atropine raises it.",
+        category: "special", animal: "Rabbit", engine: "Special Assay",
+        concept: "Aqueous dynamics & tonometry", status: "live"
+    },
+    {
+        num: 41, title: "Micronucleus & Chromosomal Aberration Test",
+        desc: "Score 2000 PCEs for micronuclei with the PCE/NCE ratio. Clastogens and aneugens give different micronuclei.",
+        category: "special", animal: "In silico / smear", engine: "Software Tool",
+        concept: "Genotoxicity screening", status: "live"
+    },
+    {
+        num: 42, title: "Prediction of Teratogenicity",
+        desc: "Structural alerts, placental transfer and gestational timing combine into a risk. Day 17\u201356 is the danger window.",
+        category: "special", animal: "In silico", engine: "Software Tool",
+        concept: "Dose, stage and species dependence", status: "live"
+    },
+    {
+        num: 43, title: "ADME & Toxicity Prediction",
+        desc: "Lipinski and Veber rules, GI absorption, BBB entry, CYP liability and hERG risk across four compounds.",
+        category: "special", animal: "In silico", engine: "Software Tool",
+        concept: "Druglikeness & safety flags", status: "live"
+    },
+    {
+        num: 44, title: "Network Pharmacology",
+        desc: "Intersect predicted drug targets with disease genes, build the interaction network and rank hubs by degree.",
+        category: "special", animal: "In silico", engine: "Software Tool",
+        concept: "Multi-target disease modules", status: "live"
     }
+
+
 
 
 ];

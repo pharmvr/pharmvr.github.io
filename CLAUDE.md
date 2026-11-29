@@ -162,8 +162,9 @@ General Pharmacology, Systemic Pharmacology I (BP410P), Systemic Pharmacology II
 - `syllabus.html` — public coverage map of all 56 listed practicals.
 - `BUILD_QUEUE.md` — **read this with CLAUDE.md at the start of a build session.**
   It names the template file to clone for every remaining build, so you never
-  need to read the framework source. Batches A–E take 31 experiments to 44
-  plus 14 reference modules, covering 47 of 56 practicals.
+  need to read the framework source. **All five batches (A–E) are complete:**
+  44 experiments plus 14 reference modules, covering 47 of 56 practicals. The
+  9 uncovered items are wet-bench only and deliberately not simulated.
 
 Nothing in the existing 31 gets deleted or rewritten; all new work is additive
 and reuses the existing rigs.
@@ -174,7 +175,7 @@ sessions on those for syllabus reasons.
 
 ## Status
 
-All 31 experiments are built. The legacy `js/engines/*.js` dispatch in app.js is
+All 44 experiments are built (1–31 original, 32–44 from the PCI 2026 batches). The legacy `js/engines/*.js` dispatch in app.js is
 now unreachable, and the large JPEG backdrops are referenced only from there —
 both can be deleted, but verify with a grep first.
 

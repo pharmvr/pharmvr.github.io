@@ -102,7 +102,12 @@ drug profiles and `drawBackground(ctx)`.
 
 </details>
 
-## Batch D — organ bath and eye (3 builds)
+## Batch D — organ bath and eye ✅ DONE
+
+Shipped as Exp 38 (prazosin pA₂, rat anococcygeus), Exp 39 (mast cell
+degranulation) and Exp 40 (Schiotz + non-contact tonometry).
+
+<details><summary>Original brief</summary>
 
 Templates: `js/lab/exp/exp15-schild.js` for the Schild work,
 `js/lab/exp/exp04-histaminechamber.js` for the guinea pig,
@@ -114,12 +119,17 @@ Templates: `js/lab/exp/exp15-schild.js` for the Schild work,
 | 39 | Mast cell degranulation assay (antiallergic) | Sys I 9 | exp04 |
 | 40 | Intraocular pressure — Schiotz and non-contact tonometer | Sys I 4 | exp08 |
 
-Batch D needs no new rig: 38 is `LAB.OrganBath` with a new tissue painter in
-`LAB.TISSUE`, and 40 reuses the existing rabbit eye renderer.
+</details>
 
 ---
 
-## Batch E — software and database tools (4 builds, lighter)
+## Batch E — software and database tools ✅ DONE
+
+Shipped as Exp 41 (micronucleus + chromosomal aberration), Exp 42
+(teratogenicity prediction), Exp 43 (ADME/toxicity) and Exp 44 (network
+pharmacology).
+
+<details><summary>Original brief</summary>
 
 These are not animal simulations. They are interactive calculators and viewers,
 so they do not need `LabEngine`'s rig; a simpler page per tool is fine.
@@ -130,6 +140,8 @@ so they do not need `LabEngine`'s rig; a simpler page per tool is fine.
 | 42 | Teratogenicity prediction | Gen 17 |
 | 43 | Drug activity, ADME and toxicity prediction | Sys II 15 |
 | 44 | Pharmacological network construction | Sys II 17 |
+
+</details>
 
 ---
 
@@ -150,14 +162,14 @@ electrophoresis (Sys II 16).
 
 | | Now | After |
 |---|---|---|
-| Experiments | 37 (was 31) | **44** |
+| Experiments | **44** ✅ | 44 |
 | Reference modules | 14 ✅ | **14** |
-| PCI 2026 practicals covered | 40 of 56 (was 21) | **47 of 56** |
-| General Pharmacology | 15 of 18 | 17 of 18 |
-| Systemic Pharmacology I | 12 of 21 | 15 of 21 |
-| Systemic Pharmacology II | 14 of 17 ✅ | 15 of 17 |
+| PCI 2026 practicals covered | **47 of 56** ✅ | 47 of 56 |
+| General Pharmacology | **17 of 18** ✅ | 17 of 18 |
+| Systemic Pharmacology I | **15 of 21** ✅ | 15 of 21 |
+| Systemic Pharmacology II | **15 of 17** ✅ | 15 of 17 |
 
 Every course clears its minimum of 12 with room to spare. The 9 uncovered items
 are the bench-only list above.
 
-Remaining sessions: D, E.
+**All five batches are complete.**
