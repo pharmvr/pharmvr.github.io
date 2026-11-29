@@ -353,18 +353,49 @@
             if (this.dead) return;
             const dt = Math.min(0.05, (now - this._last) / 1000);
             this._last = now;
-            this.tw.update(dt);
-            this.fx.update(dt);
-            this.update(dt);
-            const ctx = this.ctx;
-            ctx.save();
-            this.drawBackground(ctx);
-            this.draw(ctx);
-            this.fx.draw(ctx);
-            this.drawTray(ctx);
-            this._drawOverlays(ctx, dt);
-            ctx.restore();
+            /* requestAnimationFrame is scheduled at the end, so a single throw
+               used to stop the chain for good and leave a black canvas with no
+               indication of why. Report it on the stage instead. */
+            try {
+                this.tw.update(dt);
+                this.fx.update(dt);
+                this.update(dt);
+                const ctx = this.ctx;
+                ctx.save();
+                this.drawBackground(ctx);
+                this.draw(ctx);
+                this.fx.draw(ctx);
+                this.drawTray(ctx);
+                this._drawOverlays(ctx, dt);
+                ctx.restore();
+            } catch (err) {
+                this.dead = true;
+                console.error('PharmVR: experiment ' + this.num + ' stopped —', err);
+                this._renderFrameError(err);
+                return;
+            }
             this._raf = requestAnimationFrame(this._loop);
+        }
+
+        _renderFrameError(err) {
+            try {
+                const ctx = this.ctx;
+                ctx.restore();
+                ctx.save();
+                ctx.fillStyle = '#0b1220';
+                ctx.fillRect(0, 0, this.W, this.H);
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#fb7185';
+                ctx.font = '700 17px Inter, sans-serif';
+                ctx.fillText('This experiment hit an error and stopped.', this.W / 2, this.H / 2 - 14);
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '400 12px JetBrains Mono, monospace';
+                ctx.fillText(String((err && err.message) || err).slice(0, 110), this.W / 2, this.H / 2 + 14);
+                ctx.fillStyle = '#64748b';
+                ctx.font = '400 11px Inter, sans-serif';
+                ctx.fillText('Details are in the browser console.', this.W / 2, this.H / 2 + 40);
+                ctx.restore();
+            } catch (e) { /* nothing more we can do */ }
         }
 
         _drawOverlays(ctx, dt) {

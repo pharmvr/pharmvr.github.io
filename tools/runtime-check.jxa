@@ -47,8 +47,48 @@ win.window = win;
 
 var argv = $.NSProcessInfo.processInfo.arguments.js.slice(4).map(a => a.js);
 var process_stack = argv.indexOf('--stack') >= 0;
-var lifecycle = argv.indexOf('--lifecycle') >= 0;
+var lifecycle = argv.indexOf('--lifecycle') >= 0 || argv.indexOf('--strict') >= 0;
+var strict = argv.indexOf('--strict') >= 0;
 const files = argv.filter(a => a.charAt(0) !== '-');
+
+/* A 2D context that enforces what a real browser enforces: non-finite
+   coordinates throw. The proxy stub silently accepts NaN, which hides the
+   commonest cause of a blank canvas. */
+function strictCtx(){
+  const NUMERIC = {
+    arc:[0,1,2,3,4], arcTo:[0,1,2,3,4], ellipse:[0,1,2,3,4,5,6],
+    moveTo:[0,1], lineTo:[0,1], rect:[0,1,2,3], roundRect:[0,1,2,3],
+    fillRect:[0,1,2,3], strokeRect:[0,1,2,3], clearRect:[0,1,2,3],
+    quadraticCurveTo:[0,1,2,3], bezierCurveTo:[0,1,2,3,4,5],
+    createLinearGradient:[0,1,2,3], createRadialGradient:[0,1,2,3,4,5],
+    translate:[0,1], scale:[0,1], rotate:[0], setTransform:[0,1,2,3,4,5],
+    fillText:[1,2], strokeText:[1,2], drawImage:[1,2]
+  };
+  const grad = { addColorStop(o,c){ if(!isFinite(o)) throw new Error('addColorStop: non-finite offset'); } };
+  const c = {
+    canvas:{ width:960, height:540 },
+    save(){}, restore(){}, beginPath(){}, closePath(){}, fill(){}, stroke(){}, clip(){},
+    setLineDash(){}, getLineDash(){ return []; }, measureText(){ return { width: 10 }; },
+    createPattern(){ return grad; }, putImageData(){}, getImageData(){ return { data: [] }; },
+    isPointInPath(){ return false; }, transform(){}, resetTransform(){}
+  };
+  Object.keys(NUMERIC).forEach(fn => {
+    c[fn] = function(){
+      const args = arguments;
+      NUMERIC[fn].forEach(i => {
+        const v = args[i];
+        if (typeof v === 'number' && !isFinite(v))
+          throw new Error(fn + '() argument ' + i + ' is ' + (Number.isNaN(v) ? 'NaN' : v));
+      });
+      if (fn.indexOf('createLinear') === 0 || fn.indexOf('createRadial') === 0) return grad;
+    };
+  });
+  ['fillStyle','strokeStyle','lineWidth','font','globalAlpha','lineCap','lineJoin',
+   'shadowBlur','shadowColor','textAlign','textBaseline','globalCompositeOperation',
+   'shadowOffsetX','shadowOffsetY','miterLimit','imageSmoothingEnabled','filter',
+   'direction','lineDashOffset'].forEach(k => { c[k] = (k === 'lineWidth' ? 1 : ''); });
+  return c;
+}
 const sandbox = { LAB: undefined };
 let failed = 0;
 
@@ -70,10 +110,13 @@ if (!LAB || !LAB.registry) { console.log('no LAB.registry produced'); } else {
     try {
       const inst = new LAB.registry[n](n, mk('mount'));
       if (lifecycle) {
-        const ctx = mk('ctx');
-        for (let i = 0; i < 12; i++) {
-          if (typeof inst.update === 'function') inst.update(1 / 60);
-          if (typeof inst.draw === 'function') inst.draw(ctx);
+        // Drive the engine's own _loop, which also runs tw/fx, drawBackground,
+        // drawTray and _drawOverlays. The real loop has no try/catch and calls
+        // requestAnimationFrame last, so one throw freezes the canvas for good.
+        inst.ctx = strict ? strictCtx() : mk('ctx');
+        for (let i = 1; i <= 12; i++) {
+          if (typeof inst._loop === 'function') inst._loop(i * 16.7);
+          else { inst.update(1/60); inst.draw(inst.ctx); }
         }
       }
       console.log('OK    exp ' + n);
