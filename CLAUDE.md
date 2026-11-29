@@ -151,7 +151,7 @@ Also: `LAB.M` (clamp lerp rand randn gauss approach smooth noise1 mean sem **lin
 
 ## PCI 2026 alignment
 
-The project is now positioned against the **PCI B.Pharm Syllabus 2026 (NEP 2020)**,
+The project is now positioned against the **PCI Syllabus 2026 (NEP 2020)**,
 which prescribes "interactive computer simulation" for most pharmacology practicals.
 Three practical courses, each needing a minimum of 12 experiments performed:
 General Pharmacology, Systemic Pharmacology I (BP410P), Systemic Pharmacology II (BP510P).
