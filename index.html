@@ -194,7 +194,536 @@
 
             <!-- Experiment Cards Grid -->
             <div id="exp-grid" class="exp-grid">
-                <!-- Populated by JS -->
+                <!-- Pre-rendered for crawlers and no-JS; app.js re-renders this on load.
+                     Regenerate with tools/gen_grid.py, do not hand-edit. -->
+                <div class="exp-card available" onclick="launchExperiment(1)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#1</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Muscle Relaxant Activity (Rota-Rod)</h3>
+                    <p class="exp-card-desc">Measure motor coordination on a rotating rod. CNS depressants reduce fall-off time.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Mice/Rats</span>
+                        <span class="exp-tag">⚙️ CNS Behavioural</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(2)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#2</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">CNS Depressants &amp; Stimulants (Actophotometer)</h3>
+                    <p class="exp-card-desc">Locomotor activity via photocell beam breaks. Stimulants increase, depressants decrease counts.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Mice</span>
+                        <span class="exp-tag">⚙️ CNS Behavioural</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(3)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#3</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Analgesic Activity (Tail Flick)</h3>
+                    <p class="exp-card-desc">Spinal reflex to radiant heat. Central analgesics increase reaction latency.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Mice/Rats</span>
+                        <span class="exp-tag">⚙️ CNS Behavioural</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(4)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#4</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Antihistaminic Drugs (Histamine Chamber)</h3>
+                    <p class="exp-card-desc">Histamine aerosol challenge in guinea pig. Antihistamines delay pre-convulsive dyspnoea.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Guinea Pig</span>
+                        <span class="exp-tag">⚙️ Special Assay</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(5)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#5</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Analgesic Activity (Hot Plate)</h3>
+                    <p class="exp-card-desc">Supraspinal pain threshold on 55°C plate. Opioids increase paw-lick/jump latency.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Mice</span>
+                        <span class="exp-tag">⚙️ CNS Behavioural</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(6)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#6</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Anxiolytic Activity (Elevated Plus Maze)</h3>
+                    <p class="exp-card-desc">Open arm exploration measures anxiety. Anxiolytics increase open arm time &amp; entries.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Mice/Rats</span>
+                        <span class="exp-tag">⚙️ CNS Behavioural</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(7)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#7</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Anticonvulsant Activity (MES)</h3>
+                    <p class="exp-card-desc">Maximal electroshock induces tonic hind-limb extension. Anticonvulsants abolish it.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Mice/Rats</span>
+                        <span class="exp-tag">⚙️ CNS Behavioural</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(8)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#8</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Effect of Drugs on Rabbit&#x27;s Eye</h3>
+                    <p class="exp-card-desc">Study autonomic drugs &amp; local anaesthetics on pupil diameter, light reflex, and corneal reflex.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Albino Rabbit</span>
+                        <span class="exp-tag">⚙️ Ocular Reflex</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(9)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#9</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Anticonvulsant Activity (PTZ)</h3>
+                    <p class="exp-card-desc">Pentylenetetrazol-induced seizures. Anticonvulsants delay onset of clonic convulsions.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Mice/Rats</span>
+                        <span class="exp-tag">⚙️ CNS Behavioural</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(10)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#10</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Effect of Drugs on Rabbit Intestine</h3>
+                    <p class="exp-card-desc">Isolated ileum on organ bath. Record contractions on kymograph with ACh, Atropine, Adrenaline.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Rabbit Ileum</span>
+                        <span class="exp-tag">⚙️ Isolated Tissue</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(11)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#11</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Effect of Drugs on Frog Rectus Abdominis</h3>
+                    <p class="exp-card-desc">Nicotinic receptor responses. ACh dose-response with d-tubocurarine antagonism.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Frog Rectus</span>
+                        <span class="exp-tag">⚙️ Isolated Tissue</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(12)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#12</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Effect of Drugs on Frog Heart (Straub)</h3>
+                    <p class="exp-card-desc">Isolated frog heart preparation. Record rate &amp; force changes with autonomic drugs.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Frog Heart</span>
+                        <span class="exp-tag">⚙️ Cardiovascular</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(13)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#13</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">CRC of Acetylcholine on Frog Rectus</h3>
+                    <p class="exp-card-desc">Cumulative concentration-response curve. Calculate EC₅₀ and Emax of ACh.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Frog Rectus</span>
+                        <span class="exp-tag">⚙️ Bioassay &amp; DRC</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(14)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#14</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">CRC of Histamine on Guinea Pig Ileum</h3>
+                    <p class="exp-card-desc">Dose-response curve of histamine. Demonstrate competitive antagonism with mepyramine.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Guinea Pig Ileum</span>
+                        <span class="exp-tag">⚙️ Bioassay &amp; DRC</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(15)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#15</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">pA₂ Determination (Schild Plot)</h3>
+                    <p class="exp-card-desc">Quantify antagonist potency. Parallel rightward shifts of agonist CRC with increasing antagonist.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Guinea Pig Ileum</span>
+                        <span class="exp-tag">⚙️ Bioassay &amp; DRC</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(16)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#16</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Bioassay of Histamine (3-Point)</h3>
+                    <p class="exp-card-desc">3-point bioassay using guinea pig ileum. Bracket unknown between standard doses.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Guinea Pig Ileum</span>
+                        <span class="exp-tag">⚙️ Bioassay &amp; DRC</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(17)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#17</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Bioassay of Acetylcholine (4-Point)</h3>
+                    <p class="exp-card-desc">4-point (2+2) bioassay on frog rectus. Calculate potency ratio with fiducial limits.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Frog Rectus</span>
+                        <span class="exp-tag">⚙️ Bioassay &amp; DRC</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(18)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#18</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Effect of Drugs on Blood Pressure (Dog/Cat)</h3>
+                    <p class="exp-card-desc">Record arterial BP on polygraph. Demonstrate pressor, depressor, and reversal responses.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Dog/Cat</span>
+                        <span class="exp-tag">⚙️ Cardiovascular</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(19)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#19</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Dale&#x27;s Vasoperfusion (Rabbit Ear)</h3>
+                    <p class="exp-card-desc">Perfuse isolated rabbit ear. Vasoconstriction/dilation with sympathomimetics &amp; blockers.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Rabbit Ear</span>
+                        <span class="exp-tag">⚙️ Cardiovascular</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(20)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#20</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Effect of Drugs on Perfused Frog Heart</h3>
+                    <p class="exp-card-desc">Langendorff-style frog heart perfusion. Test inotropic and chronotropic drug effects.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Frog Heart</span>
+                        <span class="exp-tag">⚙️ Cardiovascular</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(21)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#21</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Local Anaesthetic Activity (Guinea Pig Wheal)</h3>
+                    <p class="exp-card-desc">Intradermal wheal test. Compare onset, duration, and depth of local anaesthetic block.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Guinea Pig</span>
+                        <span class="exp-tag">⚙️ Special Assay</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(22)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#22</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Effect of Drugs on Uterus (Rat)</h3>
+                    <p class="exp-card-desc">Isolated rat uterus preparation. Oxytocin, PGF₂α, and tocolytic responses on kymograph.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Rat Uterus</span>
+                        <span class="exp-tag">⚙️ Isolated Tissue</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(23)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#23</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Acute Toxicity Study (LD₅₀)</h3>
+                    <p class="exp-card-desc">Up-and-down method for LD₅₀ estimation. Dose escalation, mortality observation, calculation.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Mice</span>
+                        <span class="exp-tag">⚙️ Special Assay</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(24)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#24</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Anti-inflammatory Activity (Carrageenan Paw Oedema)</h3>
+                    <p class="exp-card-desc">Carrageenan-induced rat paw swelling. Measure plethysmometric volume change with NSAIDs.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Rats</span>
+                        <span class="exp-tag">⚙️ Special Assay</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(25)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#25</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Antipyretic Activity</h3>
+                    <p class="exp-card-desc">Brewer&#x27;s yeast-induced pyrexia in rats. Measure temperature reduction with antipyretics.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Rats</span>
+                        <span class="exp-tag">⚙️ Special Assay</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(26)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#26</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Diuretic Activity (Lipschitz Test)</h3>
+                    <p class="exp-card-desc">Measure urine output in saline-loaded rats. Compare diuretics by volume &amp; electrolyte excretion.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Rats</span>
+                        <span class="exp-tag">⚙️ Special Assay</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(27)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#27</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Hypoglycaemic Activity</h3>
+                    <p class="exp-card-desc">Alloxan-induced diabetic rats. Blood glucose measurement after oral hypoglycaemic drugs.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Rats</span>
+                        <span class="exp-tag">⚙️ Special Assay</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(28)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#28</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Effect of Drugs on GIT Motility (Charcoal Meal)</h3>
+                    <p class="exp-card-desc">Charcoal meal transit in mice. Prokinetics increase and anticholinergics decrease transit distance.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Mice</span>
+                        <span class="exp-tag">⚙️ Special Assay</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(29)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#29</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Antiemetic Activity (CuSO₄ Emesis)</h3>
+                    <p class="exp-card-desc">Copper sulfate-induced vomiting in pigeons/dogs. Antiemetics delay or prevent emetic episodes.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Pigeons/Dogs</span>
+                        <span class="exp-tag">⚙️ Special Assay</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(30)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#30</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Effect of Drugs on Ciliary Motility</h3>
+                    <p class="exp-card-desc">Frog oesophageal ciliated epithelium. Measure cork disc transit time with drugs.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Frog Oesophagus</span>
+                        <span class="exp-tag">⚙️ Special Assay</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(31)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#31</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Calculation of Pharmacokinetic Parameters</h3>
+                    <p class="exp-card-desc">Compute Vd, t½, AUC, clearance from plasma concentration-time data. Semi-log plotting.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Computational</span>
+                        <span class="exp-tag">⚙️ Bioassay &amp; DRC</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(32)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#32</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Analgesic Activity (Tail Immersion)</h3>
+                    <p class="exp-card-desc">Tail dipped in 55°C water. Centrally acting analgesics prolong the withdrawal latency; NSAIDs do not.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Mice</span>
+                        <span class="exp-tag">⚙️ CNS Behavioural</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(33)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#33</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Analgesic Activity (Writhing Test)</h3>
+                    <p class="exp-card-desc">Acetic acid i.p. evokes prostaglandin-mediated visceral pain. NSAIDs strongly reduce the writhe count.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Mice</span>
+                        <span class="exp-tag">⚙️ CNS Behavioural</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(34)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#34</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Antidepressant Activity (Tail Suspension)</h3>
+                    <p class="exp-card-desc">Mouse suspended by the tail for 6 min. Antidepressants shorten immobility; sedatives do not.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Mice</span>
+                        <span class="exp-tag">⚙️ CNS Behavioural</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(35)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#35</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Learning &amp; Memory (Morris Water Maze)</h3>
+                    <p class="exp-card-desc">Hidden platform located by distal cues. Scopolamine flattens the learning curve; nootropics steepen it.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Rats/Mice</span>
+                        <span class="exp-tag">⚙️ CNS Behavioural</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(36)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#36</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Antipsychotic Activity (Pole Climbing)</h3>
+                    <p class="exp-card-desc">Conditioned avoidance to a buzzer. Neuroleptics abolish the CAR while the escape response survives.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Rats</span>
+                        <span class="exp-tag">⚙️ CNS Behavioural</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(37)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#37</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Antiulcer Activity (Pylorus Ligation)</h3>
+                    <p class="exp-card-desc">Shay rat and indomethacin models. Ulcer index, gastric volume and pH separate antisecretory from cytoprotective drugs.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Rats</span>
+                        <span class="exp-tag">⚙️ Special Assay</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(38)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#38</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">pA₂ of Prazosin (Schild Plot)</h3>
+                    <p class="exp-card-desc">Noradrenaline curves on rat anococcygeus with four prazosin concentrations. Schild regression recovers pA₂ ≈ 8.8.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Rat tissue</span>
+                        <span class="exp-tag">⚙️ Organ Bath</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(39)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#39</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Antiallergic Activity (Mast Cell Degranulation)</h3>
+                    <p class="exp-card-desc">Peritoneal mast cells challenged with compound 48/80, stained with toluidine blue and scored under the microscope.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Rats</span>
+                        <span class="exp-tag">⚙️ Special Assay</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(40)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#40</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Intraocular Pressure (Schiotz &amp; NCT)</h3>
+                    <p class="exp-card-desc">Schiotz indentation and air-puff tonometry on the rabbit eye. Pilocarpine and timolol lower IOP; atropine raises it.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 Rabbit</span>
+                        <span class="exp-tag">⚙️ Special Assay</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(41)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#41</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Micronucleus &amp; Chromosomal Aberration Test</h3>
+                    <p class="exp-card-desc">Score 2000 PCEs for micronuclei with the PCE/NCE ratio. Clastogens and aneugens give different micronuclei.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 In silico / smear</span>
+                        <span class="exp-tag">⚙️ Software Tool</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(42)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#42</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Prediction of Teratogenicity</h3>
+                    <p class="exp-card-desc">Structural alerts, placental transfer and gestational timing combine into a risk. Day 17–56 is the danger window.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 In silico</span>
+                        <span class="exp-tag">⚙️ Software Tool</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(43)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#43</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">ADME &amp; Toxicity Prediction</h3>
+                    <p class="exp-card-desc">Lipinski and Veber rules, GI absorption, BBB entry, CYP liability and hERG risk across four compounds.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 In silico</span>
+                        <span class="exp-tag">⚙️ Software Tool</span>
+                    </div>
+                </div>
+                <div class="exp-card available" onclick="launchExperiment(44)">
+                    <div class="exp-card-header">
+                        <span class="exp-num">#44</span>
+                        <span class="exp-status live">● Interactive Ready</span>
+                    </div>
+                    <h3 class="exp-card-title">Network Pharmacology</h3>
+                    <p class="exp-card-desc">Intersect predicted drug targets with disease genes, build the interaction network and rank hubs by degree.</p>
+                    <div class="exp-card-tags">
+                        <span class="exp-tag">🐾 In silico</span>
+                        <span class="exp-tag">⚙️ Software Tool</span>
+                    </div>
+                </div>
             </div>
         </section>
 

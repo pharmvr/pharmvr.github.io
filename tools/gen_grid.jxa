@@ -1,0 +1,5 @@
+ObjC.import('Foundation');
+function read(p){ return $.NSString.stringWithContentsOfFileEncodingError(p,$.NSUTF8StringEncoding,null).js; }
+var src = read('js/experiments-data.js');
+var out = new Function(src + '\n return EXPERIMENTS_DATA;')();
+console.log(JSON.stringify(out));
