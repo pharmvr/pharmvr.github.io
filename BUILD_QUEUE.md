@@ -58,7 +58,13 @@ canvas diagram, and 3–4 viva questions. That is the whole batch.
 
 ---
 
-## Batch B — analgesia completion + antidepressant (3 builds)
+## Batch B — analgesia completion + antidepressant ✅ DONE
+
+Shipped as Exp 32 (tail immersion), Exp 33 (acetic acid writhing) and Exp 34
+(tail suspension). Coverage 35 → 37 of 56; Systemic Pharmacology II 8 → 11.
+Syntax-checked with `tools/syntax-check.sh`; not run in a browser.
+
+<details><summary>Original brief</summary>
 
 All three are rodent behavioural screens. Template: `js/lab/exp/exp03-tailflick.js`
 (and `exp05-hotplate.js` for the plate geometry). `LAB.Rodent` side view, latency
@@ -70,7 +76,7 @@ scoring, same chart shape.
 | 33 | Acetic acid–induced writhing | Sys II 1 | exp03 + exp05 |
 | 34 | Tail suspension test (antidepressant) | Sys II 4 | exp03 |
 
-Items 32 and 33 complete Sys II item 1, which demands all four analgesia methods.
+</details>
 
 ---
 
@@ -136,14 +142,14 @@ electrophoresis (Sys II 16).
 
 | | Now | After |
 |---|---|---|
-| Experiments | 31 | **44** |
+| Experiments | 34 (was 31) | **44** |
 | Reference modules | 14 ✅ | **14** |
-| PCI 2026 practicals covered | 35 of 56 (was 21) | **47 of 56** |
+| PCI 2026 practicals covered | 37 of 56 (was 21) | **47 of 56** |
 | General Pharmacology | 15 of 18 | 17 of 18 |
 | Systemic Pharmacology I | 12 of 21 | 15 of 21 |
-| Systemic Pharmacology II | 8 of 17 | 15 of 17 |
+| Systemic Pharmacology II | 11 of 17 | 15 of 17 |
 
 Every course clears its minimum of 12 with room to spare. The 9 uncovered items
 are the bench-only list above.
 
-Remaining sessions: B, C, D, E.
+Remaining sessions: C, D, E.

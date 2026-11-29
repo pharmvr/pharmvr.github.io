@@ -189,5 +189,24 @@ const EXPERIMENTS_DATA = [
         desc: "Compute Vd, t½, AUC, clearance from plasma concentration-time data. Semi-log plotting.",
         category: "bioassay", animal: "Computational", engine: "Bioassay & DRC",
         concept: "ADME & pharmacokinetic modelling", status: "live"
+    },
+    {
+        num: 32, title: "Analgesic Activity (Tail Immersion)",
+        desc: "Tail dipped in 55\u00b0C water. Centrally acting analgesics prolong the withdrawal latency; NSAIDs do not.",
+        category: "cns", animal: "Mice", engine: "CNS Behavioural",
+        concept: "Spinal thermal nociceptive reflex", status: "live"
+    },
+    {
+        num: 33, title: "Analgesic Activity (Writhing Test)",
+        desc: "Acetic acid i.p. evokes prostaglandin-mediated visceral pain. NSAIDs strongly reduce the writhe count.",
+        category: "cns", animal: "Mice", engine: "CNS Behavioural",
+        concept: "Chemical inflammatory visceral pain", status: "live"
+    },
+    {
+        num: 34, title: "Antidepressant Activity (Tail Suspension)",
+        desc: "Mouse suspended by the tail for 6 min. Antidepressants shorten immobility; sedatives do not.",
+        category: "cns", animal: "Mice", engine: "CNS Behavioural",
+        concept: "Behavioural despair & monoamine reuptake", status: "live"
     }
+
 ];

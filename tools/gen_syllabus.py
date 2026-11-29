@@ -47,10 +47,10 @@ COURSES = [
   (21,"Determination and plotting of standard curves for LPO, nitric oxide and GSH.","lab",""),
  ]),
  ("Systemic Pharmacology II (Practical)", "BP510P · Semester V · minimum 12 experiments", [
-  (1,"Evaluation of analgesic activity of centrally and peripherally acting analgesics using Eddy's hot plate, tail-flick, tail immersion and acetic acid-induced writhing methods through interactive computer simulation.","partial","Exp 3, 5 — tail immersion &amp; writhing pending"),
+  (1,"Evaluation of analgesic activity of centrally and peripherally acting analgesics using Eddy's hot plate, tail-flick, tail immersion and acetic acid-induced writhing methods through interactive computer simulation.","done","Exp 3, 5, 32, 33"),
   (2,"Evaluation of antiepileptic activity using maximal electroconvulsive shock (MES)-induced seizures through interactive computer simulation.","done","Exp 7"),
   (3,"Demonstration of the antiepileptic activity using pentylenetetrazol-induced seizures through interactive computer simulation.","done","Exp 9"),
-  (4,"Evaluation of antidepressant activity of drugs using the tail suspension test through interactive computer simulation.","build",""),
+  (4,"Evaluation of antidepressant activity of drugs using the tail suspension test through interactive computer simulation.","done","Exp 34"),
   (5,"Demonstration and study of locomotor activity using actophotometer through interactive computer simulation.","done","Exp 2"),
   (6,"Evaluation of antianxiety activity using the elevated plus maze or zero maze model through interactive computer simulation.","done","Exp 6"),
   (7,"Evaluation of antipsychotic activity of drugs using inhibition of conditioned response on Cook's pole climbing apparatus through interactive computer simulation.","build",""),

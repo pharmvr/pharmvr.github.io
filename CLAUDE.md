@@ -146,8 +146,11 @@ Also: `LAB.M` (clamp lerp rand randn gauss approach smooth noise1 mean sem **lin
 - **Ship without a test pass.** No browser verification, no smoke tests. Say plainly
   when work is untested so the user knows to look.
 - Build in batches of ~3 experiments per session to spread AI usage.
-- There is no `node` or `jsc` on this machine — JS cannot be syntax-checked locally.
-  A syntax error takes down the whole page, so be careful with large new files.
+- There is no `node` on this machine, but **JS can still be syntax-checked**:
+  `tools/syntax-check.sh <files…>` compiles each file with `new Function()` through
+  the JavaScriptCore engine that macOS exposes via `osascript -l JavaScript`.
+  Run it on every new or edited `.js` file before committing — a syntax error takes
+  down the whole page.
 
 ## PCI 2026 alignment
 
