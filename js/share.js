@@ -36,18 +36,42 @@
             if (a) a.setAttribute('href', LINKS[k]);
         });
 
+        /* One small button in the corner; the networks live behind it. On a
+           device with a native share sheet, skip the popover entirely. */
+        var toggle = document.getElementById('share-toggle');
+        var menu = document.getElementById('share-menu');
+        var native = typeof navigator.share === 'function';
+
+        if (toggle && menu) {
+            if (native) {
+                toggle.addEventListener('click', function () {
+                    navigator.share({ title: TITLE, text: BLURB, url: URL_ }).catch(function () {});
+                });
+            } else {
+                toggle.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    var open = !menu.hasAttribute('hidden');
+                    if (open) { menu.setAttribute('hidden', ''); }
+                    else { menu.removeAttribute('hidden'); }
+                    toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+                });
+                menu.addEventListener('click', function (e) { e.stopPropagation(); });
+                document.addEventListener('click', close);
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') close();
+                });
+            }
+        }
+        function close() {
+            if (!menu || menu.hasAttribute('hidden')) return;
+            menu.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+        }
+
         var copy = row.querySelector('[data-share="copy"]');
         if (!copy) return;
 
-        /* Native share sheet where the device has one — nicer on phones. */
-        var canShare = typeof navigator.share === 'function';
-        if (canShare) copy.setAttribute('title', 'Share…');
-
         copy.addEventListener('click', function () {
-            if (canShare) {
-                navigator.share({ title: TITLE, text: BLURB, url: URL_ }).catch(function () {});
-                return;
-            }
             var done = function () {
                 copy.classList.add('copied');
                 var old = copy.getAttribute('title');

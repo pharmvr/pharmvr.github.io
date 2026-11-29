@@ -264,8 +264,14 @@
             <img class="footer-logo" src="assets/pharmvr-logo.png" alt="PharmVR" draggable="false">
             <p>The interactive pharmacology laboratory — free for students and educators everywhere.</p>
 
-            <div class="footer-share">
-                <span class="footer-share-label">Share PharmVR</span>
+            <div class="footer-share" id="footer-share">
+                <button type="button" class="share-toggle" id="share-toggle"
+                        aria-label="Share PharmVR" title="Share PharmVR"
+                        aria-expanded="false" aria-controls="share-menu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1a2.9 2.9 0 0 0-1.96.77l-7.13-4.15c.05-.23.09-.47.09-.72s-.04-.49-.09-.72l7.05-4.11A2.98 2.98 0 0 0 18 8a3 3 0 1 0-3-3c0 .25.04.49.09.72L8.04 9.83A3 3 0 1 0 6 15a2.98 2.98 0 0 0 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65a2.92 2.92 0 1 0 2.92-2.9z"/></svg>
+                </button>
+
+                <div class="share-menu" id="share-menu" role="menu" hidden>
 
                 <a class="share-btn linkedin" data-share="linkedin" href="#" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="Share on LinkedIn">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95C21.6 8.75 22 11.3 22 14.1V21h-4v-6.1c0-1.45-.03-3.3-2.05-3.3-2.05 0-2.36 1.57-2.36 3.2V21h-4V9z"/></svg>
@@ -294,6 +300,7 @@
                 <button type="button" class="share-btn copy" data-share="copy" aria-label="Copy link" title="Copy link">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.41l2.83-2.83a3 3 0 1 1 4.24 4.24l-1.4 1.42a1 1 0 0 1-1.42-1.42l1.41-1.41a1 1 0 0 0-1.41-1.42l-2.83 2.83a1 1 0 0 1-1.42 0zm2.8-2.8a1 1 0 0 1 0 1.41l-2.83 2.83a1 1 0 0 0 1.41 1.42l1.42-1.42a1 1 0 0 1 1.41 1.42l-1.41 1.41a3 3 0 1 1-4.25-4.24l2.83-2.83a1 1 0 0 1 1.42 0z"/><path d="M8.4 19.6a4 4 0 0 1-2.83-6.83l1.42-1.41a1 1 0 0 1 1.41 1.41l-1.41 1.42A2 2 0 0 0 8.4 17.6a1 1 0 0 1 0 2z" opacity=".55"/></svg>
                 </button>
+                </div>
             </div>
 
             <div class="footer-stats">
