@@ -25,7 +25,7 @@
     function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
     function star(filled) {
-        return '<svg viewBox="0 0 24 24" aria-hidden="true" class="' + (filled ? 'on' : '') + '">' +
+        return '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" class="' + (filled ? 'on' : '') + '">' +
                '<path d="M12 2.6l2.9 5.88 6.5.95-4.7 4.58 1.1 6.47L12 17.43 6.2 20.48l1.1-6.47-4.7-4.58 6.5-.95z"/></svg>';
     }
 
