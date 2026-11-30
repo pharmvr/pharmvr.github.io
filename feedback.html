@@ -77,6 +77,7 @@
     </p>
 </div>
 
+<script src="js/log.js?v=4"></script>
 <script src="js/rating.js?v=4"></script>
 <script>
 (function () {
@@ -93,6 +94,10 @@
         if (exp) body += 'Experiment / page: ' + exp + '\n';
         if (who) body += 'From: ' + who + '\n';
         body += 'Sent from pharmvr.github.io/feedback.html\n';
+
+        if (window.PVLOG) {
+            PVLOG.send({ event: 'feedback', detail: kind + (exp ? ' — ' + exp : '') });
+        }
 
         window.location.href = 'mailto:thekarthikkeyan@gmail.com'
             + '?subject=' + encodeURIComponent('PharmVR — ' + kind)

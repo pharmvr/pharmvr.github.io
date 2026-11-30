@@ -127,18 +127,37 @@
     </div>
 
     <div class="card">
+        <h2>Event log</h2>
+        <p class="warn" id="log-state"></p>
+        <div style="max-height:320px;overflow:auto;margin-top:10px">
+            <table>
+                <thead><tr><th>When</th><th>Event</th><th>Detail</th><th>Page</th><th>From</th></tr></thead>
+                <tbody id="log-rows"></tbody>
+            </table>
+        </div>
+        <div class="bar-actions" style="margin-top:16px">
+            <button class="btn" id="csv" type="button">Download CSV</button>
+            <button class="btn" id="wipe" type="button">Clear this browser's copy</button>
+        </div>
+    </div>
+
+    <div class="card">
         <h2>What this page cannot tell you</h2>
         <p class="warn">
-            Each counter is a single number — there is no who, no when, no page, and no way to
-            undo a vote. Written feedback never passes through here at all: the form on
+            Each Abacus counter is a single number — no who, no when, no page, and no way to undo
+            a vote. The event log above is the fuller picture, but a static site cannot store it:
+            rows are kept in <strong>this browser only</strong> until you connect the Google Form in
+            <code>js/log.js</code>, after which every row also lands in your Sheet and you can open it
+            from anywhere. Written feedback text never passes through either — the form on
             <a href="feedback.html" style="color:var(--accent)">feedback.html</a> opens a mail draft,
-            so those land in your Gmail inbox and nowhere else.<br><br>
+            so the messages themselves land in your Gmail inbox.<br><br>
             <strong>These counters are public and unauthenticated.</strong> Anyone who knows the URL can
             bump one with a plain GET. Treat the numbers as a rough signal, not an audited figure.
         </p>
     </div>
 </div>
 
+<script src="js/log.js?v=4"></script>
 <script>
 (function () {
     'use strict';
@@ -165,6 +184,7 @@
         gate.hidden = true;
         panel.hidden = false;
         load();
+        renderLog();
     }
 
     document.getElementById('gate-form').addEventListener('submit', function (e) {
@@ -237,6 +257,54 @@
                 'Read ' + new Date().toLocaleTimeString() + ' · ' + views.toLocaleString() + ' page views';
         });
     }
+
+    /* ---- event log (js/log.js mirror + CSV) ---- */
+    function esc(t) {
+        return String(t).replace(/[&<>]/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c];
+        });
+    }
+
+    function renderLog() {
+        var rows = (window.PVLOG && PVLOG.history()) || [];
+        var state = document.getElementById('log-state');
+        state.innerHTML = (window.PVLOG && PVLOG.ready())
+            ? rows.length + ' row(s) in this browser. Every row is also appended to your Google Sheet — open that for the full log across all visitors.'
+            : '<strong>Not connected yet.</strong> Rows are kept in this browser only. Fill in CFG at the top of <code>js/log.js</code> (the steps are in that file) to start writing them to a Google Sheet you can open anywhere.';
+
+        var html = '';
+        for (var i = rows.length - 1; i >= 0; i--) {
+            var r = rows[i];
+            html += '<tr><td style="white-space:nowrap;font-size:0.76rem;color:var(--dim)">' +
+                    esc(new Date(r.at).toLocaleString()) + '</td><td>' + esc(r.event) +
+                    '</td><td>' + esc(r.rating ? r.rating + ' \u2605' : (r.detail || '')) +
+                    '</td><td style="font-size:0.76rem">' + esc(r.page) +
+                    '</td><td style="font-size:0.76rem;color:var(--dim)">' + esc(r.referrer) + '</td></tr>';
+        }
+        document.getElementById('log-rows').innerHTML =
+            html || '<tr><td colspan="5" style="color:var(--dim)">No rows yet.</td></tr>';
+    }
+
+    document.getElementById('csv').addEventListener('click', function () {
+        var rows = (window.PVLOG && PVLOG.history()) || [];
+        var cell = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+        var csv = 'when,event,rating,detail,page,referrer\n' + rows.map(function (r) {
+            return [r.at, r.event, r.rating, r.detail, r.page, r.referrer].map(cell).join(',');
+        }).join('\n');
+        var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'pharmvr-log-' + new Date().toISOString().slice(0, 10) + '.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('wipe').addEventListener('click', function () {
+        if (window.PVLOG && confirm('Clear the log rows stored in this browser? Rows already in your Google Sheet are not touched.')) {
+            PVLOG.clear();
+            renderLog();
+        }
+    });
 
     document.getElementById('refresh').addEventListener('click', load);
 })();
