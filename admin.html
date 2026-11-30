@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmVR — counters</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0b1733; --card: #132349; --line: rgba(255,255,255,0.10);
+        --ink: #eaf1ff; --dim: #9db0d4; --accent: #3b9dff; --star: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0; background: var(--bg); color: var(--ink);
+        font-family: Inter, system-ui, sans-serif; line-height: 1.6;
+    }
+    .wrap { max-width: 740px; margin: 0 auto; padding: 48px 20px 80px; }
+    h1 { font-size: 1.5rem; margin: 0 0 4px; }
+    .sub { color: var(--dim); font-size: 0.86rem; margin: 0 0 28px; }
+    .card {
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: 14px; padding: 22px; margin-bottom: 18px;
+    }
+    .card h2 { font-size: 0.78rem; letter-spacing: .09em; text-transform: uppercase;
+               color: var(--dim); margin: 0 0 16px; }
+
+    /* gate */
+    #gate { max-width: 360px; margin: 14vh auto 0; }
+    #gate input {
+        font: inherit; width: 100%; padding: 12px 14px; border-radius: 10px;
+        border: 1px solid var(--line); background: #0d1a38; color: var(--ink); margin-bottom: 10px;
+    }
+    #gate button {
+        font: inherit; font-weight: 700; width: 100%; padding: 12px; border: 0;
+        border-radius: 10px; background: var(--accent); color: #04142e; cursor: pointer;
+    }
+    #gate .err { color: #fca5a5; font-size: 0.85rem; min-height: 1.3em; margin: 8px 0 0; }
+    #gate .note { color: var(--dim); font-size: 0.76rem; margin-top: 18px; }
+
+    /* headline figures */
+    .figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .fig { background: #0f1e40; border: 1px solid var(--line); border-radius: 12px;
+           padding: 16px; text-align: center; }
+    .fig b { display: block; font-size: 1.7rem; font-weight: 800; color: var(--accent);
+             font-family: 'JetBrains Mono', monospace; }
+    .fig span { font-size: 0.72rem; letter-spacing: .07em; text-transform: uppercase; color: var(--dim); }
+
+    /* star distribution */
+    .row { display: grid; grid-template-columns: 54px 1fr 86px; align-items: center;
+           gap: 12px; margin-bottom: 9px; font-size: 0.88rem; }
+    .row .lab { color: var(--star); font-weight: 700; white-space: nowrap; }
+    .bar { background: rgba(255,255,255,0.07); border-radius: 99px; height: 12px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: linear-gradient(90deg, #f59e0b, var(--star));
+             border-radius: 99px; width: 0; transition: width .5s ease; }
+    .row .n { text-align: right; color: var(--dim); font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+    th { color: var(--dim); font-size: 0.72rem; letter-spacing: .07em; text-transform: uppercase; }
+    td.v { text-align: right; font-family: 'JetBrains Mono', monospace; }
+    td a { color: var(--accent); text-decoration: none; font-size: 0.78rem; }
+
+    .bar-actions { display: flex; gap: 10px; align-items: center; margin-top: 4px; }
+    .btn {
+        font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+        background: rgba(59,157,255,0.14); color: var(--accent);
+        border: 1px solid rgba(59,157,255,0.35); padding: 9px 16px; border-radius: 9px;
+    }
+    .btn:hover { background: rgba(59,157,255,0.22); }
+    .stamp { color: var(--dim); font-size: 0.78rem; }
+    .warn { color: var(--dim); font-size: 0.78rem; line-height: 1.6; }
+    .warn strong { color: #fcd34d; }
+    a.back { color: var(--dim); font-size: 0.82rem; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- ============ gate ============ -->
+<div id="gate">
+    <div class="card">
+        <h2>PharmVR counters</h2>
+        <form id="gate-form">
+            <input id="pw" type="password" placeholder="Password" autocomplete="current-password" autofocus>
+            <button type="submit">Open</button>
+        </form>
+        <p class="err" id="gate-err"></p>
+        <p class="note">
+            This gate keeps the page tidy, not secret. PharmVR is a static site — the numbers
+            behind it are public URLs that anyone can read without this page.
+        </p>
+    </div>
+</div>
+
+<!-- ============ dashboard ============ -->
+<div class="wrap" id="panel" hidden>
+    <a class="back" href="index.html">← Back to PharmVR</a>
+    <h1>Counters</h1>
+    <p class="sub">Live from Abacus · namespace <code>pharmvr.github.io</code></p>
+
+    <div class="card">
+        <h2>Headline</h2>
+        <div class="figs">
+            <div class="fig"><b id="f-avg">—</b><span>Average rating</span></div>
+            <div class="fig"><b id="f-votes">—</b><span>Ratings</span></div>
+            <div class="fig"><b id="f-learners">—</b><span>People learned</span></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Star distribution</h2>
+        <div id="dist"></div>
+    </div>
+
+    <div class="card">
+        <h2>Raw counters</h2>
+        <table>
+            <thead><tr><th>Key</th><th>Source</th><th class="v" style="text-align:right">Value</th></tr></thead>
+            <tbody id="raw"></tbody>
+        </table>
+        <div class="bar-actions" style="margin-top:16px">
+            <button class="btn" id="refresh" type="button">Refresh</button>
+            <span class="stamp" id="stamp"></span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>What this page cannot tell you</h2>
+        <p class="warn">
+            Each counter is a single number — there is no who, no when, no page, and no way to
+            undo a vote. Written feedback never passes through here at all: the form on
+            <a href="feedback.html" style="color:var(--accent)">feedback.html</a> opens a mail draft,
+            so those land in your Gmail inbox and nowhere else.<br><br>
+            <strong>These counters are public and unauthenticated.</strong> Anyone who knows the URL can
+            bump one with a plain GET. Treat the numbers as a rough signal, not an audited figure.
+        </p>
+    </div>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    var NS = 'pharmvr.github.io';
+    var API = 'https://abacus.jasoncameron.dev/';
+    /* SHA-256 of the passphrase. Not security — see the note on the gate. */
+    var HASH = '6488da83ea6d87018f621699f729e021c3ba15ec45e0f04306a1fc585b63de6a';
+    var SESSION = 'pharmvr-admin-ok';
+
+    var gate = document.getElementById('gate');
+    var panel = document.getElementById('panel');
+
+    function sha256(text) {
+        var bytes = new TextEncoder().encode(text);
+        return crypto.subtle.digest('SHA-256', bytes).then(function (buf) {
+            return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+                return b.toString(16).padStart(2, '0');
+            }).join('');
+        });
+    }
+
+    function open_() {
+        gate.hidden = true;
+        panel.hidden = false;
+        load();
+    }
+
+    document.getElementById('gate-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var err = document.getElementById('gate-err');
+        err.textContent = '';
+        sha256(document.getElementById('pw').value).then(function (h) {
+            if (h === HASH) {
+                try { sessionStorage.setItem(SESSION, '1'); } catch (e2) {}
+                open_();
+            } else {
+                err.textContent = 'Wrong password.';
+                document.getElementById('pw').select();
+            }
+        }).catch(function () {
+            err.textContent = 'This browser cannot hash — open the page over https.';
+        });
+    });
+
+    try { if (sessionStorage.getItem(SESSION) === '1') open_(); } catch (e) {}
+
+    function get(key) {
+        return fetch(API + 'get/' + NS + '/' + key, { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : {}; })
+            .then(function (d) { return Number(d && d.value) || 0; })
+            .catch(function () { return 0; });
+    }
+
+    function load() {
+        var keys = ['rating-1', 'rating-2', 'rating-3', 'rating-4', 'rating-5', 'views', 'learners'];
+        Promise.all(keys.map(get)).then(function (v) {
+            var stars = v.slice(0, 5);
+            var views = v[5], learners = v[6];
+            var total = stars.reduce(function (a, b) { return a + b; }, 0);
+            var sum = stars.reduce(function (a, b, i) { return a + (i + 1) * b; }, 0);
+            var avg = total ? sum / total : 0;
+
+            document.getElementById('f-avg').textContent = total ? avg.toFixed(2) : '—';
+            document.getElementById('f-votes').textContent = total.toLocaleString();
+            document.getElementById('f-learners').textContent = learners.toLocaleString();
+
+            /* 5 stars first — how everyone reads a rating breakdown. */
+            var dist = '';
+            for (var s = 5; s >= 1; s--) {
+                var n = stars[s - 1];
+                var pct = total ? (n / total) * 100 : 0;
+                dist += '<div class="row">' +
+                        '<span class="lab">' + s + ' ★</span>' +
+                        '<span class="bar"><i style="width:' + pct.toFixed(1) + '%"></i></span>' +
+                        '<span class="n">' + n + (total ? '  (' + pct.toFixed(0) + '%)' : '') + '</span>' +
+                        '</div>';
+            }
+            document.getElementById('dist').innerHTML = dist;
+
+            var labels = {
+                'rating-1': 'feedback.html + footer widget', 'rating-2': 'feedback.html + footer widget',
+                'rating-3': 'feedback.html + footer widget', 'rating-4': 'feedback.html + footer widget',
+                'rating-5': 'feedback.html + footer widget',
+                'views': 'every page load', 'learners': 'first visit per browser'
+            };
+            var rows = '';
+            keys.forEach(function (k, i) {
+                rows += '<tr><td><a href="' + API + 'get/' + NS + '/' + k + '" target="_blank" rel="noopener">' +
+                        k + '</a></td><td style="color:var(--dim);font-size:0.78rem">' + labels[k] +
+                        '</td><td class="v">' + v[i].toLocaleString() + '</td></tr>';
+            });
+            document.getElementById('raw').innerHTML = rows;
+
+            document.getElementById('stamp').textContent =
+                'Read ' + new Date().toLocaleTimeString() + ' · ' + views.toLocaleString() + ' page views';
+        });
+    }
+
+    document.getElementById('refresh').addEventListener('click', load);
+})();
+</script>
+</body>
+</html>
