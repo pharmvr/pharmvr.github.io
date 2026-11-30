@@ -23,12 +23,12 @@
     'use strict';
 
     var CFG = {
-        formId: '',          // e.g. '1FAIpQLSd...'  ← paste between the quotes
-        event:   '',         // e.g. 'entry.123456789'
-        rating:  '',
-        detail:  '',
-        page:    '',
-        referrer: ''
+        formId:  '1FAIpQLScRqJzJ42G5NMhLK1_lqRtU-7cDCIhuAhxVEqtFfAva81KfPA',
+        event:    'entry.1197287262',
+        rating:   'entry.751217858',
+        detail:   'entry.360002943',
+        page:     'entry.341621836',
+        referrer: 'entry.624971097'
     };
 
     var MIRROR = 'pharmvr-log';   // local copy, so you can see rows before step 5
