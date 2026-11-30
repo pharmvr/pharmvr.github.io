@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback &amp; Ratings — PharmVR</title>
+<meta name="description" content="Rate PharmVR and send feedback — report a bug, question the pharmacology, or request an experiment for the free PCI 2026 pharmacology simulation lab.">
+<meta name="copyright" content="© 2026 Dr. Karthik Thiyagarajan. All rights reserved.">
+<meta name="author" content="Dr. Karthik Thiyagarajan, Pharm.D">
+<link rel="canonical" href="https://pharmvr.github.io/feedback.html">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/main.css?v=4">
+<link rel="stylesheet" href="css/brand.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="fb-wrap">
+    <a class="fb-back" href="index.html">← Back to PharmVR</a>
+
+    <h1>Feedback &amp; Ratings</h1>
+    <p class="fb-lead">
+        PharmVR is built and maintained by one pharmacologist. Student and teacher feedback is
+        how the pharmacology stays correct and the experiment list keeps growing — so if something
+        is wrong, confusing or missing, this is the page that reaches me.
+    </p>
+
+    <!-- Star rating -->
+    <div class="fb-card">
+        <h2>How would you rate PharmVR?</h2>
+        <div class="pv-rating on-light" data-rating></div>
+        <p class="fb-hint" style="text-align:center;margin-top:12px">
+            One rating per browser. No login, nothing stored about you.
+        </p>
+    </div>
+
+    <!-- Written feedback -->
+    <div class="fb-card">
+        <h2>Tell me more</h2>
+        <form id="fb-form">
+            <div class="fb-field">
+                <label for="fb-kind">What is this about?</label>
+                <select id="fb-kind">
+                    <option value="Pharmacology correction">Something in the pharmacology looks wrong</option>
+                    <option value="Bug report">A bug — something did not work</option>
+                    <option value="Experiment request">Request an experiment or module</option>
+                    <option value="Teaching use">Using PharmVR in my college / classroom</option>
+                    <option value="General feedback" selected>General feedback</option>
+                </select>
+            </div>
+            <div class="fb-field">
+                <label for="fb-exp">Which experiment or page? <span class="fb-hint">(optional)</span></label>
+                <input id="fb-exp" type="text" placeholder="e.g. Exp 13 — Guinea pig ileum, or the home page">
+            </div>
+            <div class="fb-field">
+                <label for="fb-who">Your name and institution <span class="fb-hint">(optional)</span></label>
+                <input id="fb-who" type="text" placeholder="e.g. A. Student, B.Pharm IV sem">
+            </div>
+            <div class="fb-field">
+                <label for="fb-msg">Your message</label>
+                <textarea id="fb-msg" placeholder="What happened, what you expected, and — for a pharmacology correction — the reference you are going by."></textarea>
+            </div>
+            <button class="fb-send" type="submit">Send feedback</button>
+            <p class="fb-alt">
+                This opens your email app with the message ready to send — PharmVR is a static site with
+                no server, so nothing is collected here. If the button does nothing, write to
+                <a href="mailto:thekarthikkeyan@gmail.com?subject=PharmVR%20feedback">thekarthikkeyan@gmail.com</a>
+                or message me on
+                <a href="https://www.linkedin.com/in/karthik-thiyagarajan/" target="_blank" rel="noopener">LinkedIn</a>.
+            </p>
+        </form>
+    </div>
+
+    <p class="fb-alt" style="text-align:center">
+        <a href="syllabus.html">PCI 2026 coverage map</a> ·
+        <a href="modules.html">Reference modules</a> ·
+        <a href="dmca.html">Copyright &amp; DMCA</a>
+    </p>
+</div>
+
+<script src="js/rating.js?v=4"></script>
+<script>
+(function () {
+    var form = document.getElementById('fb-form');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var kind = document.getElementById('fb-kind').value;
+        var exp  = document.getElementById('fb-exp').value.trim();
+        var who  = document.getElementById('fb-who').value.trim();
+        var msg  = document.getElementById('fb-msg').value.trim();
+
+        var body = msg + '\n\n---\n';
+        if (exp) body += 'Experiment / page: ' + exp + '\n';
+        if (who) body += 'From: ' + who + '\n';
+        body += 'Sent from pharmvr.github.io/feedback.html\n';
+
+        window.location.href = 'mailto:thekarthikkeyan@gmail.com'
+            + '?subject=' + encodeURIComponent('PharmVR — ' + kind)
+            + '&body=' + encodeURIComponent(body);
+    });
+})();
+</script>
+</body>
+</html>
