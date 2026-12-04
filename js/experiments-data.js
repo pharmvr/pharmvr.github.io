@@ -1,5 +1,5 @@
 /**
- * PharmVR 2D — 44 Experiments Master Data
+ * PharmVR 2D — 47 Experiments Master Data
  * Complete directory for the landing page grid
  */
 
@@ -267,8 +267,25 @@ const EXPERIMENTS_DATA = [
         desc: "Intersect predicted drug targets with disease genes, build the interaction network and rank hubs by degree.",
         category: "insilico", animal: "In silico", engine: "Software Tool",
         concept: "Multi-target disease modules", status: "live"
+    },
+    {
+        num: 45, title: "Zebrafish Larval Heart Rate",
+        desc: "Count the beating heart of a transparent 96 hpf larva. Beta agonists speed it, verapamil slows it, terfenadine gives hERG-type 2:1 block.",
+        category: "cardio", animal: "Zebrafish larva", engine: "Zebrafish",
+        concept: "Cardiac safety screening", status: "live"
+    },
+    {
+        num: 46, title: "Zebrafish PTZ Seizure Assay",
+        desc: "96-well locomotor tracking of PTZ seizures, scored in three stages. Valproate and diazepam protect; phenytoin fails, as in the mouse.",
+        category: "cns", animal: "Zebrafish larva", engine: "Zebrafish",
+        concept: "High-throughput anticonvulsant screen", status: "live"
+    },
+    {
+        num: 47, title: "Zebrafish Embryo Toxicity (OECD 236)",
+        desc: "96 h FET test scoring four lethal and four teratogenic end-points. LC\u2085\u2080 / EC\u2085\u2080 gives the teratogenic index.",
+        category: "insilico", animal: "Zebrafish embryo", engine: "Zebrafish",
+        concept: "Teratogenicity & the 3Rs", status: "live"
     }
-
 
 
 

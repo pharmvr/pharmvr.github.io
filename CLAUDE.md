@@ -185,7 +185,10 @@ sessions on those for syllabus reasons.
 
 ## Status
 
-All 44 experiments are built (1–31 original, 32–44 from the PCI 2026 batches). The legacy `js/engines/*.js` dispatch in app.js is
+All 47 experiments are built (1–31 original, 32–44 from the PCI 2026 batches,
+45–47 the zebrafish batch). The zebrafish three are **outside the PCI syllabus** — they are
+a market differentiator (no competitor ships a zebrafish simulation) and support the 3Rs
+content in `modules.html`, so the syllabus coverage count stays at 47 of 56. The legacy `js/engines/*.js` dispatch in app.js is
 now unreachable, and the large JPEG backdrops are referenced only from there —
 both can be deleted, but verify with a grep first.
 
